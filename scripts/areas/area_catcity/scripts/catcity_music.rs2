@@ -115,33 +115,45 @@ if (%musicloop = 0) {
 [label,catcity_music_next]
 %catcity_music_pending_song = null;
 def_int $played = %catcity_music_played_east;
-def_int $count = 8;
+def_int $count = 13;
 if (%catcity_music_area = ^catcity_music_town) {
     $played = %catcity_music_played_town;
-    $count = 9;
+    $count = 12;
+    if (testbit($played, 9) = ^false) {
+        @catcity_music_pick(9);
+    }
 } else if (%catcity_music_area = ^catcity_music_beach) {
     $played = %catcity_music_played_beach;
+    $count = 9;
+    if (testbit($played, 8) = ^false) {
+        @catcity_music_pick(8);
+    }
 }
-def_int $remaining = sub($count, bitcount($played));
+
+def_int $remaining = sub($count, bitcount(getbit_range($played, 0, sub($count, 1))));
 if ($remaining = 0) {
     if (%musicplay ! 0) {
         @catcity_music_shuffle;
     }
     return;
 }
+
 def_int $pick = random($remaining);
 def_int $index = 0;
 while ($index < $count) {
     if (testbit($played, $index) = ^false) {
         if ($pick = 0) {
-            %catcity_music_pending_area = %catcity_music_area;
-            %catcity_music_pending_index = $index;
-            @catcity_music_playlist;
+            @catcity_music_pick($index);
         }
         $pick = sub($pick, 1);
     }
     $index = add($index, 1);
 }
+
+[label,catcity_music_pick](int $index)
+%catcity_music_pending_area = %catcity_music_area;
+%catcity_music_pending_index = $index;
+@catcity_music_playlist;
 
 [label,catcity_music_playlist]
 if (%catcity_music_area = ^catcity_music_town) {
@@ -163,6 +175,9 @@ switch_int(%catcity_music_pending_index) {
     case 6 : @catcity_music_song("Parade");
     case 7 : @catcity_music_song("Book Of Spells");
     case 8 : @catcity_music_song("Doorways");
+    case 9 : @catcity_music_song("Starlight");
+    case 10 : @catcity_music_song("Crystal Cave");
+    case 11 : @catcity_music_song("Still Night");
 }
 
 [label,catcity_music_beach]
@@ -175,6 +190,7 @@ switch_int(%catcity_music_pending_index) {
     case 5 : @catcity_music_song("Forever");
     case 6 : @catcity_music_song("Riverside");
     case 7 : @catcity_music_song("Serene");
+    case 8 : @catcity_music_song("Crystal Cave");
 }
 
 [label,catcity_music_east]
@@ -187,6 +203,11 @@ switch_int(%catcity_music_pending_index) {
     case 5 : @catcity_music_song("Overture");
     case 6 : @catcity_music_song("Shine");
     case 7 : @catcity_music_song("Greatness");
+    case 8 : @catcity_music_song("Elven Mist");
+    case 9 : @catcity_music_song("Still Night");
+    case 10 : @catcity_music_song("Ice Melody");
+    case 11 : @catcity_music_song("Lighthouse");
+    case 12 : @catcity_music_song("Lullaby");
 }
 
 [label,catcity_music_song](string $name)

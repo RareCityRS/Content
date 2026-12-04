@@ -36,3 +36,12 @@ clientcode=8
 transmit=yes
 scope=perm
 protect=no
+
+[option_zoom_lock]
+clientcode=21
+transmit=yes
+scope=perm
+protect=no
+
+[option_game_requests]
+scope=perm

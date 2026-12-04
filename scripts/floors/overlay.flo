@@ -242,3 +242,11 @@ colour=0x544D37
 [viking_mud_overlay]
 overlay=yes
 colour=0x5E461C
+
+[catcity_ice_frosted]
+overlay=yes
+texture=catcity_ice_frosted
+
+[catcity_snow_feather]
+overlay=yes
+colour=0xEEEEEE

@@ -526,6 +526,7 @@ model1=npc_cat_body1
 model2=npc_cat_head
 model3=npc_cat_cbhat2
 head1=npc_cat_chathead
+maxrange=17
 respawnrate=100
 hitpoints=99
 attack=99
@@ -549,6 +550,7 @@ param=damagetype,^slash_style
 param=attack_anim,cat_pounce
 param=defend_anim,cat_block
 param=death_anim,cat_death
+param=market_guard,1
 
 [catcity_knight]
 name=Knight
@@ -588,6 +590,7 @@ param=damagetype,^slash_style
 param=attack_anim,cat_pounce
 param=defend_anim,cat_block
 param=death_anim,cat_death
+param=market_guard,1
 
 [catcity_felion]
 name=Felion
@@ -883,5 +886,7 @@ defaultmode=none
 moverestrict=nomove
 timer=1
 category=memberfish
+wanderrange=0
+maxrange=50
 param=whirlpool,macro_whirlpool_memberfish
 param=fishing_movement_enum,fishing_movement_catcity_enum

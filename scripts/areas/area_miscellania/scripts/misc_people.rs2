@@ -168,3 +168,7 @@ if(finduid(%npc_aggressive_player) = true) {
     }
 }
 gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+~roll_tide;

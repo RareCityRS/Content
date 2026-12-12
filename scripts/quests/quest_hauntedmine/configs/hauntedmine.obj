@@ -28,7 +28,6 @@ members=yes
 tradeable=no
 
 [crystalshard_dagger]
-dummyitem=inv_only
 
 [hauntedmine_reward_key]
 name=Crystal-mine key

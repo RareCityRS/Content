@@ -5,6 +5,8 @@
 ~duel_arena_logout;
 ~macro_event_logout;
 ~castlewars_logout;
+~boardgames_online_logout;
+~catcity_meowlin_rat_clear;
 %last_logout = map_clock;
 
 [if_button,logout:try_logout]

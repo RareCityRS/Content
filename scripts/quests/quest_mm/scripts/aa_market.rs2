@@ -74,6 +74,10 @@ p_delay(0);
 stat_advance(thieving, $experience);
 loc_change(mm_desk, $respawn_ticks);
 inv_add(inv, $reward, 1);
+def_int $random = random(enum(loc, int, rare_gate_stall, $loc));
+if ($random < 1) {
+    ~edible_roll_proc;
+}
 
 if($loc = mm_stall_magic | $loc = mm_stall_crafting) mes("You steal <~add_article(lowercase(oc_name($reward)))>.");
 else ~objbox($reward, "You steal <~add_article(lowercase(oc_name($reward)))>.", 250, 0, 0);

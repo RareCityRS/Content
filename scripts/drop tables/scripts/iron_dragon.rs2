@@ -1,10 +1,13 @@
 [ai_queue3,iron_dragon]
-def_int $dropint = random(128);
+def_int $dropint = random(171);
 gosub(npc_death);
 if (npc_findhero = ^true) {
 
     obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
     obj_add(npc_coord, iron_bar, 5, ^lootdrop_duration);
+    ~strong_boi_roll;
+    ~strong_boi_roll;
+    ~strong_boi_roll;
 
     if (random(512) = 0) {
         obj_add(npc_coord, dragon_platelegs, 1, ^lootdrop_duration);
@@ -133,4 +136,33 @@ if (npc_findhero = ^true) {
         obj_add(npc_coord, ~randomjewel, ^lootdrop_duration);
         return();
     }
+
+    if ($dropint < 128)
+    {
+        return();
+    }
+
+    if ($dropint < 141)
+    {
+        obj_add(npc_coord, ~randomjewel, ^lootdrop_duration);
+        return();
+    }
+
+    if ($dropint < 151)
+    {
+        if (random(6) < 1) {
+            ~trail_clue_hard_insta_reward;
+            ~roll_tide;
+            ~roll_tide;
+        } else {
+            ~roll_tide;
+            ~roll_tide;
+            ~roll_tide;
+        }
+        return();
+    }
+
+    ~roll_tide;
+    ~roll_tide;
+    ~roll_tide;
 }

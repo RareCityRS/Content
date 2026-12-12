@@ -746,7 +746,8 @@ layer=com_90
 type=rect
 x=6
 y=6
-buttontype=close
+buttontype=normal
+option=Resign
 width=66
 height=31
 fill=yes
@@ -1180,3 +1181,25 @@ height=20
 model=inv_waterrune
 zoom=1024
 xan=512
+
+[close_layer]
+type=layer
+x=423
+y=28
+width=68
+height=11
+hide=yes
+
+[close]
+layer=close_layer
+type=text
+x=0
+y=0
+buttontype=close
+width=68
+height=11
+font=p11_full
+shadowed=yes
+text=Close Window
+colour=0x808080
+overcolour=0xFFFFFF

@@ -3,6 +3,13 @@
 [opheld2,dragon_dagger_p] @levelrequire_zanaris_quest_attack(60, last_slot);
 [opheld2,dragon_mace] @levelrequire_heroes_quest_attack(60, last_slot);
 [opheld2,dragon_longsword] @levelrequire_zanaris_quest_attack(60, last_slot);
+[opheld2,dragon_scimitar]
+if (%mm_main < ^mm_complete) {
+    mes("You have not earned the right to wear this yet.");
+    mes("You need to complete the Monkey Madness quest.");
+    return;
+}
+@levelrequire_attack_caps(60, last_slot);
 [opheld2,dragon_battleaxe] @levelrequire_heroes_quest_attack(60, last_slot);
 [opheld2,dragon_spear] @levelrequire_attack_caps(60, last_slot);
 [opheld2,dragon_spear_p] @levelrequire_attack_caps(60, last_slot);
@@ -11,6 +18,7 @@
 
 [opheld2,dragon_med_helm] @levelrequire_defence_caps(60, last_slot);
 [opheld2,dragon_sq_shield] @levelrequire_legends_quest_defence(60, last_slot);
+[opheld2,banana_left_dragon] @levelrequire_defence_and_strength(60, last_slot);
 [opheld2,dragon_chainbody] @levelrequire_defence_caps(60, last_slot);
 [opheld2,dragon_platelegs] @levelrequire_defence_caps(60, last_slot);
 

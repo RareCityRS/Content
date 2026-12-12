@@ -659,11 +659,9 @@ iop5=Move
 category=mm_reinit_inactive
 
 [mm_helper]
-dummyitem=inv_only
 
 // todo: "cert_mm_helper"
 [obj_4001]
-dummyitem=inv_only
 
 [mm_reinitialisation_hint]
 name=Spare controls
@@ -1145,7 +1143,6 @@ model=if_fadetoblack
 wearpos=righthand
 2dzoom=130
 2dxan=512
-dummyitem=inv_only
 
 [mm_monkey_in_backpack]
 name=Monkey

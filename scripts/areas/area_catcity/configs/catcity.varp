@@ -64,6 +64,10 @@ protect=no
 scope=temp
 protect=no
 
+[catcity_music_shuffle_8]
+scope=temp
+protect=no
+
 [catcity_music_pending_area]
 scope=temp
 protect=no

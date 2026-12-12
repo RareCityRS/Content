@@ -69,9 +69,9 @@
 68=boardgames_rankedgame
 69=boardgames_rankchange_win
 70=boardgames_rankchange_lose
-71=misc_restotal
-72=misc_approval
-73=misc_affection
+71=boardgames_online
+72=boardgames_minimised
+73=boardgames_timerpending
 74=misc_coffers
 75=misc_acceptedtomarry
 76=misc_toldking
@@ -177,3 +177,6 @@
 176=bridgerung1
 177=bridgerung2
 178=bridgerung3
+182=misc_restotal
+183=misc_approval
+184=misc_affection

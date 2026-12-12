@@ -1,4 +1,11 @@
 [proc,prayer_checks](dbrow $data)(boolean)
+if (map_clock < %dragon_scimitar_prayer_until) {
+    def_int $prayer = db_getfield($data, prayers:prayer, 0);
+    if ($prayer = ^prayer_protectfrommagic | $prayer = ^prayer_protectfrommissiles | $prayer = ^prayer_protectfrommelee) {
+        mes("You cannot use protection prayers at the moment.");
+        return(false);
+    }
+}
 if (stat(prayer) < 1) {
     // osrs
     if (stat_base(prayer) >= db_getfield($data, prayers:level, 0)) {

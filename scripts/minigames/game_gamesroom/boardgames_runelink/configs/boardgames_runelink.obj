@@ -8,7 +8,7 @@ model=inv_firerune
 weight=2g
 members=yes
 category=boardgames_piece
-dummyitem=inv_only
+tradeable=no
 
 [boardgames_runelink_waterrune]
 name=Board game piece
@@ -20,7 +20,7 @@ model=inv_waterrune
 weight=2g
 members=yes
 category=boardgames_piece
-dummyitem=inv_only
+tradeable=no
 
 [boardgames_runelink_earthrune]
 name=Board game piece
@@ -32,7 +32,7 @@ model=inv_earthrune
 weight=2g
 members=yes
 category=boardgames_piece
-dummyitem=inv_only
+tradeable=no
 
 [boardgames_runelink_airrune]
 name=Board game piece
@@ -44,7 +44,7 @@ model=inv_airrune
 weight=2g
 members=yes
 category=boardgames_piece
-dummyitem=inv_only
+tradeable=no
 
 [boardgames_runelink_mindrune]
 name=Board game piece
@@ -56,7 +56,7 @@ model=inv_mindrune
 weight=2g
 members=yes
 category=boardgames_piece
-dummyitem=inv_only
+tradeable=no
 
 [boardgames_runelink_bodyrune]
 name=Board game piece
@@ -68,7 +68,7 @@ model=inv_bodyrune
 weight=2g
 members=yes
 category=boardgames_piece
-dummyitem=inv_only
+tradeable=no
 
 [boardgames_runelink_naturerune]
 name=Board game piece
@@ -80,7 +80,7 @@ model=inv_naturerune
 weight=2g
 members=yes
 category=boardgames_piece
-dummyitem=inv_only
+tradeable=no
 
 [boardgames_runelink_chaosrune]
 name=Board game piece
@@ -92,7 +92,7 @@ model=inv_chaosrune
 weight=2g
 members=yes
 category=boardgames_piece
-dummyitem=inv_only
+tradeable=no
 
 [boardgames_runelink_lawrune]
 name=Board game piece
@@ -104,7 +104,7 @@ model=inv_lawrune
 weight=2g
 members=yes
 category=boardgames_piece
-dummyitem=inv_only
+tradeable=no
 
 [boardgames_runelink_cosmicrune]
 name=Board game piece
@@ -116,7 +116,7 @@ model=inv_cosmicrune
 weight=2g
 members=yes
 category=boardgames_piece
-dummyitem=inv_only
+tradeable=no
 
 [boardgames_runelink_bloodrune]
 name=Board game piece
@@ -128,7 +128,7 @@ model=inv_bloodrune
 weight=2g
 members=yes
 category=boardgames_piece
-dummyitem=inv_only
+tradeable=no
 
 [boardgames_runelink_soulrune]
 name=Board game piece
@@ -140,4 +140,4 @@ model=inv_soulrune
 weight=2g
 members=yes
 category=boardgames_piece
-dummyitem=inv_only
+tradeable=no

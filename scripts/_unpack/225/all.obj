@@ -230,7 +230,6 @@ recol3d=12448
 2dyan=36
 2dxan=116
 weight=1g
-dummyitem=inv_only
 
 [highwayman_mask]
 model=inv_highwayman_mask
@@ -238,7 +237,6 @@ model=inv_highwayman_mask
 2dzoom=290
 2dyan=224
 2dxan=488
-dummyitem=inv_only
 
 [discofreturning]
 name=Disk of returning
@@ -306,6 +304,7 @@ weight=10g
 
 [muddy_key]
 name=Muddy key
+stackable=yes
 desc=It looks like a key to a chest.
 model=inv_key
 recol1s=31393
@@ -319,6 +318,7 @@ weight=10g
 
 [sinister_key]
 name=Sinister key
+stackable=yes
 desc=You get a sense of dread from this key.
 members=yes
 model=inv_key
@@ -666,7 +666,8 @@ param=stabdefence,3
 param=slashdefence,4
 param=crushdefence,4
 param=strengthbonus,3
-dummyitem=inv_only
+iop2=Wear
+wearpos=quiver
 
 [halberd]
 name=Halberd
@@ -677,7 +678,6 @@ model=inv_halberd
 2dyan=400
 2dxan=224
 weight=10lb
-dummyitem=inv_only
 
 [warhammer]
 name=Warhammer
@@ -688,7 +688,6 @@ model=inv_warhammer
 2dyan=456
 2dxan=344
 weight=4lb
-dummyitem=inv_only
 
 [javelin]
 name=Javelin
@@ -699,7 +698,6 @@ model=inv_javelin
 2dyan=1964
 2dxan=268
 weight=3lb
-dummyitem=inv_only
 
 [scythe]
 name=Scythe
@@ -760,7 +758,7 @@ recol1d=15871
 2dxan=84
 weight=20g
 members=yes
-dummyitem=inv_only
+tradeable=no
 
 [seasluginv]
 cost=4
@@ -1035,26 +1033,26 @@ tradeable=no
 
 // rename: cert_blondwig
 [obj_2420]
-dummyitem=inv_only
+tradeable=no
 
 // rename: cert_plainwig
 [obj_2422]
-dummyitem=inv_only
+tradeable=no
 
 // rename: cert_skinpaste
 [obj_2425]
-dummyitem=inv_only
+tradeable=no
 
 // rename: cert_ground_charcoal
 [obj_2480]
-dummyitem=inv_only
+tradeable=no
 
 [newbieshrimp]
-dummyitem=inv_only
+tradeable=no
 
 // rename: cert_newbieshrimp
 [obj_2513]
-dummyitem=inv_only
+tradeable=no
 
 [rotten_tomato]
 model=inv_tomato

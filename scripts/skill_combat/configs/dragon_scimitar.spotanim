@@ -1,0 +1,5 @@
+[sp_attack_dragon_scimitar_trail_spotanim]
+model=spot_sp_attack_dragon_scimitar_trail_spotanim
+anim=sp_attack_dragon_scimitar_trail
+ambient=100
+contrast=100

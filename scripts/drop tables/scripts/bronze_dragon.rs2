@@ -1,11 +1,14 @@
 // https://github.com/RuneStar/leaks/blob/master/128.0.png
 [ai_queue3,bronze_dragon]
-def_int $dropint = random(128);
+def_int $dropint = random(171);
 gosub(npc_death);
 if (npc_findhero = ^true) {
 
     obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
     obj_add(npc_coord, bronze_bar, 5, ^lootdrop_duration);
+    ~strong_boi_roll;
+    ~strong_boi_roll;
+    ~strong_boi_roll;
 
     if (random(1024) = 0) {
         // TODO: dragon plateskirt here after March 29th 2005
@@ -148,4 +151,33 @@ if (npc_findhero = ^true) {
         obj_add(npc_coord, swordfish, 1, ^lootdrop_duration);
         return();
     }
+
+    if ($dropint < 128)
+    {
+        return();
+    }
+
+    if ($dropint < 141)
+    {
+        obj_add(npc_coord, ~randomjewel, ^lootdrop_duration);
+        return();
+    }
+
+    if ($dropint < 151)
+    {
+        if (random(6) < 1) {
+            ~trail_clue_hard_insta_reward;
+            ~roll_tide;
+            ~roll_tide;
+        } else {
+            ~roll_tide;
+            ~roll_tide;
+            ~roll_tide;
+        }
+        return();
+    }
+
+    ~roll_tide;
+    ~roll_tide;
+    ~roll_tide;
 }

@@ -1,0 +1,38 @@
+[label,pvp_dragon_scimitar_sa]
+~set_sa_vars(oc_param(inv_getobj(worn, ^wearpos_rhand), sa_energy));
+~set_pk_vars;
+def_int $damage = 0;
+def_int $attack_roll = scale(125, 100, ~pvp_attack_roll(%damagetype));
+def_int $defence_roll = ~.pvp_defence_roll(^slash_style);
+if (randominc($attack_roll) > randominc($defence_roll)) {
+    $damage = ~pvp_melee_damage(%com_maxhit);
+    ~give_combat_experience_pvp(%damagestyle, $damage, ~pvp_xp_multiplier(~.player_combat_level));
+    both_heropoints($damage);
+    ~.dragon_scimitar_sever;
+}
+anim(sp_attack_dragon_scimitar, 0);
+sound_synth(hacksword_slash, 1, 0);
+spotanim_pl(sp_attack_dragon_scimitar_trail_spotanim, 96, 0);
+.anim(.%com_defendanim, 20);
+.sound_synth(hacksword_slash, 1, 0);
+.queue*(pvp_retaliate, 0)(uid);
+~.pvp_damage(0, $damage);
+
+[proc,.dragon_scimitar_sever]
+.%dragon_scimitar_prayer_until = add(map_clock, 9);
+if (.%prayer12 = ^true) {
+    .%prayer12 = ^false;
+    ~.dragon_scimitar_clear_prayer(^prayer_protectfrommagic);
+}
+if (.%prayer13 = ^true) {
+    .%prayer13 = ^false;
+    ~.dragon_scimitar_clear_prayer(^prayer_protectfrommissiles);
+}
+if (.%prayer14 = ^true) {
+    .%prayer14 = ^false;
+    ~.dragon_scimitar_clear_prayer(^prayer_protectfrommelee);
+}
+
+[proc,.dragon_scimitar_clear_prayer](int $prayer)
+.%prayer_drain_effect = sub(.%prayer_drain_effect, enum(int, int, prayer_drain_effects, $prayer));
+~.headicon_del(enum(int, int, prayer_headicons, $prayer));

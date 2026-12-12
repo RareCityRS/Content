@@ -4,6 +4,9 @@ if (npc_findhero = ^false) {
     return;
 }
 obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
+~roll_tide;
+~roll_tide;
+~roll_tide;
 settimer(mm_skeleton_reanimate, 10);
 
 [ai_queue4,mm_skeleton]

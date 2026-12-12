@@ -223,6 +223,7 @@ name=Raw karambwanji
 desc=Small brightly coloured tropical fish.
 cost=10
 members=yes
+stackable=yes
 model=quest_tbwt_inv_fish_tropical
 2dxof=6
 2dyof=6
@@ -938,6 +939,7 @@ members=yes
 [casket]
 name=Casket
 desc=I hope there's treasure in it.
+stackable=yes
 model=inv_casket
 2dxof=3
 2dyof=-6

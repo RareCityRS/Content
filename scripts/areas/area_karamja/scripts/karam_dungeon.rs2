@@ -198,6 +198,10 @@ sound_synth(jump_no_land, 1, 0);
 sound_synth(jump_no_land, 1, 0);
 ~agility_exactmove(human_spot_jump, 0, 0, coord, movecoord(coord, 0, 0, -1), 15, 30, ^exact_south, false);
 stat_advance(agility, 75);
+def_int $random = random(18576);
+if ($random < 1) {
+    ~edible_roll_proc;
+}
 mes("...You safely cross to the other side.");
 
 [oploc1,karam_dungeon_stone2]
@@ -229,6 +233,10 @@ sound_synth(jump_no_land, 1, 0);
 sound_synth(jump_no_land, 1, 0);
 ~agility_exactmove(human_spot_jump, 0, 1, coord, movecoord(coord, 0, 0, 1), 15, 30, ^exact_north, false);
 stat_advance(agility, 75);
+def_int $random = random(18576);
+if ($random < 1) {
+    ~edible_roll_proc;
+}
 mes("...You safely cross to the other side.");
 
 [oploc1,karam_dungeon_cavestairs]
@@ -279,6 +287,10 @@ mes("...You make it safely to the other side.");
 ~forcemove(movecoord(coord, $x_dist, 0, 0));
 ~update_bas;
 stat_advance(agility, 100);
+def_int $random = random(18576);
+if ($random < 1) {
+    ~edible_roll_proc;
+}
 
 [oploc1,karam_dungeon_pipe]
 def_int $mod = 1;
@@ -309,6 +321,10 @@ p_delay(0);
 ~agility_exactmove(human_doublepipesqueeze, 30, 3, coord, movecoord(coord, 0, 0, multiply(3, $mod)), 30, 126, $dir, true);
 sound_synth(squeeze_in, 1, 0);
 stat_advance(agility, 100);
+def_int $random = random(18576);
+if ($random < 1) {
+    ~edible_roll_proc;
+}
 
 [oploc1,karam_dungeon_pipe2]
 def_int $mod = -1;
@@ -339,3 +355,7 @@ p_delay(0);
 ~agility_exactmove(human_doublepipesqueeze, 30, 3, coord, movecoord(coord, 0, 0, multiply(3, $mod)), 30, 126, $dir, true);
 sound_synth(squeeze_in, 1, 0);
 stat_advance(agility, 85);
+def_int $random = random(18576);
+if ($random < 1) {
+    ~edible_roll_proc;
+}

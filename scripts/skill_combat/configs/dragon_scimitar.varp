@@ -1,0 +1,4 @@
+[dragon_scimitar_prayer_until]
+scope=temp
+type=int
+protect=no

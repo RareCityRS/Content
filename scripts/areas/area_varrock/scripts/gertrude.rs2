@@ -59,7 +59,7 @@ switch_int (%fluffs) {
         p_delay(3);
         queue(fluffs_complete, 0, 0);
     case ^fluffs_complete :
-        if (getbit_range(%cat_growth, 20, 26) = 100 & inv_total(inv, felinemedal) = 0) {
+        if (getbit_range(%cat_growth, 20, 26) = 100 & inv_totalcat(inv, feline_medal) = 0) {
             ~chatplayer("<p,happy>Hello again Gertrude!");
             ~chatnpc("<p,neutral>Well, hello adventurer! How are you?");
             ~chatplayer("<p,happy>My cat has caught 100 rats!");
@@ -74,7 +74,7 @@ switch_int (%fluffs) {
             ~chatplayer("<p,neutral>Hey thanks Gertrude.");
             return;
         } //this is guessed off RSC. assuming her post-quest dialogue was changed later on.
-        if(inv_totalcat(inv, kitten) > 0 | inv_totalcat(bank, kitten) > 0 | inv_totalcat(inv, cat) > 0 | inv_totalcat(bank, cat) > 0 | %follower_obj ! null & oc_category(%follower_obj) = kitten | %follower_obj ! null & oc_category(%follower_obj) = cat | %follower_obj ! null & oc_category(%follower_obj) = overgrown) {
+        if (~gertrude_unnamed_cat = true) {
             ~chatplayer("<p,neutral>Hello again Gertrude.");
             ~chatnpc("<p,neutral>Well hello adventurer, how are you?");
             ~chatplayer("<p,neutral>Pretty good, thanks. Yourself?");
@@ -136,3 +136,37 @@ if (inv_totalcat(inv, kitten) = 0 | inv_totalcat(bank, kitten) = 0 | inv_totalca
     p_delay(1);
     npc_say("Meeow!");
 }
+
+[proc,gertrude_unnamed_cat]()(boolean)
+if (~gertrude_unnamed_cat_inv(inv) = true | ~gertrude_unnamed_cat_inv(bank) = true) {
+    return(true);
+}
+if (%follower_obj = null) {
+    return(false);
+}
+if (oc_category(%follower_obj) ! kitten & oc_category(%follower_obj) ! cat & oc_category(%follower_obj) ! overgrown) {
+    return(false);
+}
+def_npc_uid $gertrude = npc_uid;
+def_int $petid = 0;
+if (npc_finduid(%follower_uid) = true) {
+    $petid = npc_petid;
+}
+if (npc_finduid($gertrude) = true & $petid > 0) {
+    return(false);
+}
+return(true);
+
+[proc,gertrude_unnamed_cat_inv](inv $inv)(boolean)
+def_int $slot = 0;
+def_obj $obj;
+while ($slot < inv_size($inv)) {
+    $obj = inv_getobj($inv, $slot);
+    if ($obj ! null) {
+        if ((oc_category($obj) = kitten | oc_category($obj) = cat) & inv_petid($inv, $slot) = 0) {
+            return(true);
+        }
+    }
+    $slot = add($slot, 1);
+}
+return(false);

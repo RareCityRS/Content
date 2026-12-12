@@ -93,9 +93,12 @@ if ($data = null) {
     return;
 }
 if (inv_freespace(inv) < 1) {
-    anim(null, 0);
-    ~mesbox("Your inventory is too full to hold any more <db_getfield($data, mining_table:ore_name, 0)>.");
-    return;
+    // anim(null, 0);
+    def_int $chance = random(10);
+    if($chance < 1){
+        mes("Your inventory is too full to hold any more <db_getfield($data, mining_table:ore_name, 0)>.");
+    }
+    // return;
 }
 def_int $levelreq = db_getfield($data, mining_table:rock_level, 0);
 if (stat(mining) < $levelreq) {
@@ -136,6 +139,9 @@ def_obj $neck = inv_getobj(worn, ^wearpos_front);
 if ($neck ! null & oc_category($neck) = category_557 & map_members = ^true) {
     $chance = 86;
 }
+def_int $low = 0;
+def_int $high = 0;
+$low, $high = db_getfield($data, mining_table:rock_successchance, 0);
 if (random($chance) = ^true) {
     def_namedobj $gem = ~mining_gem_table;
     if ($gem ! null) {
@@ -152,7 +158,7 @@ if (random($chance) = ^true) {
             mes("You just found <~add_article(oc_name(db_getfield($data, gem_cutting_table:cut_gem, 0)))>!");
         }
     }
-} else if (stat_random(mining, db_getfield($data, mining_table:rock_successchance, 0)) = true) {
+} else if (~catcity_mine_random($low, $high) = true) {
     // They added a 1t p_delay in this update: https://oldschool.runescape.wiki/w/Update:Special_Attacks
     p_delay(0);
     // deplete
@@ -166,6 +172,10 @@ if (random($chance) = ^true) {
     def_namedobj $output = db_getfield($data, mining_table:rock_output, 0);
     if(inzone(^crest_perfect_mine_lower_bound, ^crest_perfect_mine_upper_bound, coord) = true) {
         $output = perfect_gold_ore;
+    }
+    def_int $random = random(enum(namedobj, int, rare_gate_mining, db_getfield($data, mining_table:rock_output, 0)));
+    if ($random < 1) { 
+        ~edible_roll_proc;
     }
     if (~magnus_intercept_ore(db_getfield($data, mining_table:ore_name, 0), db_getfield($data, mining_table:rock_exp, 0)) = true) { return; } // Intercept for Miscellania, you don't get the ore.
     inv_add(inv, $output, 1);
@@ -190,6 +200,9 @@ def_obj $neck = inv_getobj(worn, ^wearpos_front);
 if ($neck ! null & oc_category($neck) = category_557 & map_members = ^true) {
     $chance = 86;
 }
+def_int $low = 0;
+def_int $high = 0;
+$low, $high = db_getfield($data, mining_table:rock_successchance, 0);
 if (random($chance) = ^true) {
     def_namedobj $gem = ~mining_gem_table;
     if ($gem ! null) {
@@ -198,13 +211,17 @@ if (random($chance) = ^true) {
         $data = db_findnext;
         mes("You just found <~add_article(oc_name(db_getfield($data, gem_cutting_table:cut_gem, 0)))>!");
     }
-} else if (stat_random(mining, db_getfield($data, mining_table:rock_successchance, 0)) = true) {
+} else if (~catcity_mine_random($low, $high) = true) {
     // deplete
     def_int $respawn = ~scale_by_playercount(db_getfield($data, mining_table:rock_respawnrate, 0));
     // Temp note: dur does not need updated
     loc_change(loc_param(next_loc_stage_mining), $respawn);
     sound_synth(mine, 1, 0); // Sudden says its mine
     anim(null, 0);
+    def_int $random = random(enum(namedobj, int, rare_gate_mining, db_getfield($data, mining_table:rock_output, 0)));
+    if ($random < 1) { 
+        ~edible_roll_proc;
+    }
     inv_add(inv, db_getfield($data, mining_table:rock_output, 0), 1);
     stat_advance(mining, db_getfield($data, mining_table:rock_exp, 0));
     mes("You manage to mine some <db_getfield($data, mining_table:ore_name, 0)>.");
@@ -214,16 +231,34 @@ p_oploc(3);
 
 
 [label,get_ore_essence]
+def_int $chance = 10;
+if (random($chance) < 1) {
+    inv_add(inv, cert_blankrune, 1);
+    stat_advance(mining, 100);
+    ~mining_essence_rare_roll;
+}
 db_find(mining_table:rock, loc_type);
 def_dbrow $data = db_findnext;
 if ($data = null) {
     ~displaymessage(^dm_default);
     return;
 }
-inv_add(inv, db_getfield($data, mining_table:rock_output, 0), 1);
+if (inv_freespace(inv) > 0) {
+    ~mining_essence_rare_roll;
+    inv_add(inv, db_getfield($data, mining_table:rock_output, 0), 1);
+}
 stat_advance(mining, db_getfield($data, mining_table:rock_exp, 0));
 // mes("You manage to mine an unbound rune stone."); probably removed with law altar?
 p_oploc(3);
+
+[proc,mining_essence_rare_roll]
+def_int $random = random(44273);
+if ($random < 1) {
+    if (inv_freespace(inv) < 1) {
+        inv_del(inv, blankrune, 1);
+    }
+    ~edible_roll_proc;
+}
 
 
 [label,get_ore_gem_rock]
@@ -254,6 +289,10 @@ if (stat_random(mining, $low, $high) = true) {
     def_namedobj $gem;
     def_int $count;
     $gem, $count = ~roll_on_drop_table(gem_rock_table);
+    def_int $random = random(8818);
+    if ($random < 1) { 
+        ~edible_roll_proc;
+    }
     inv_add(inv, $gem, 1);
     stat_advance(mining, db_getfield($data, mining_table:rock_exp, 0));
 

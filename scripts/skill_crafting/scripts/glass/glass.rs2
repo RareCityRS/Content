@@ -51,7 +51,10 @@ sound_synth(furnace, 1, 0);
 mes("You heat the sand and soda ash in the furnace to make glass.");
 // give xp
 stat_advance(crafting, 200);
-
+def_int $random = random(40524);
+if ($random < 1) { 
+    ~edible_roll_proc;
+}
 
 [label,craft_glass_interface]
 if (map_members = ^false) {
@@ -100,6 +103,10 @@ if (stat(crafting) < $level) { // no message
 }
 // delete molten glass
 inv_del(inv, molten_glass, 1);
+def_int $random = random(enum(namedobj, int, rare_gate_crafting, $item));
+if ($random < 1) { 
+    ~edible_roll_proc;
+}
 // add item
 inv_add(inv, $item, 1);
 // display game message

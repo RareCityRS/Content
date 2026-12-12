@@ -147,3 +147,11 @@ npc_sethuntmode(null);
 // npc_info_small_v6	
 // idle	npc=(index=19507, id=hauntedmine_suprise_ghost_hidden (3626), coord=(0_43_71_60_56))
 // sequence	npc=hauntedmine_suprise_ghost_hidden (3626), id=bossghost_fade_in (1438)
+
+[ai_queue3,hauntedmine_suprise_ghost]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+~roll_tide;
+~roll_tide;

@@ -95,3 +95,17 @@ if(random(10) = 0) { // seems random originally? only have one video of it: yout
     ~objbox(iron_arrow_p, "You have been hit by poisoned arrows and knocked out!", 250, 0, 0);
 }
 if_openoverlay(null);
+
+[ai_queue3,mm_monkey_archer] @mm_archer_death;
+[ai_queue3,mm_posted_archer] @mm_archer_death;
+[ai_queue3,mm_ravine_archer] @mm_archer_death;
+
+[label,mm_archer_death]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
+~strong_boi_roll;
+~roll_tide;
+~roll_tide;

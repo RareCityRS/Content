@@ -78,3 +78,13 @@ if ($random < 4) {
         ~roll_tide;
         ~roll_tide;
 }
+
+[ai_queue3,babyreddragon]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
+~strong_boi_roll;
+~roll_tide;
+~roll_tide;

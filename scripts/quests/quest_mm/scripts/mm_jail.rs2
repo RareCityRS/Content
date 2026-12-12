@@ -7,6 +7,10 @@ if(stat_random(thieving, 95, 295) = false) { // TODO: actual rate
 }
 mes("You manage to pick the lock.");
 stat_advance(thieving, 15);
+def_int $random = random(enum(loc, int, rare_gate_locked_door, loc_type));
+if ($random < 1) {
+    ~edible_roll_proc;
+}
 sound_synth(locked, 0, 0);
 ~open_and_close_door2(mm_jail_door_inactive, ~check_axis(coord, loc_coord, loc_angle), iron_door_open);
 

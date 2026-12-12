@@ -270,6 +270,8 @@ val=mm_stall_food,33031
 val=mm_stall_general,33031
 val=mm_stall_magic,12386
 val=mm_stall_scimitar,12386
+val=misc_veg_market,33031
+val=etc_veg_market,33031
 
 [rare_gate_trapped_chest]
 inputtype=loc
@@ -296,6 +298,7 @@ val=loc_2556,624
 val=loc_2557,624
 val=loc_2558,624
 val=loc_2559,624
+val=mm_jail_door,624
 [rare_gate_prayer]
 inputtype=obj
 outputtype=int

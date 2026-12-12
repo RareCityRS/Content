@@ -49,3 +49,21 @@ else {
     ~roll_tide;
     ~roll_tide;
 }
+
+[ai_queue3,trollromance_icetroll_melee1] @ice_troll_drop_table;
+[ai_queue3,trollromance_icetroll_melee2] @ice_troll_drop_table;
+[ai_queue3,trollromance_icetroll_melee3] @ice_troll_drop_table;
+[ai_queue3,trollromance_icetroll_melee4] @ice_troll_drop_table;
+[ai_queue3,trollromance_icetroll_melee5] @ice_troll_drop_table;
+[ai_queue3,trollromance_icetroll_melee6] @ice_troll_drop_table;
+[ai_queue3,trollromance_icetroll_melee7] @ice_troll_drop_table;
+
+[label,ice_troll_drop_table]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
+~strong_boi_roll;
+~strong_boi_roll;
+~strong_boi_roll;

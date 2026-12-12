@@ -37,3 +37,63 @@ if (%poison > -1) {
         %poison = $severity;
     }
 }
+
+[ai_queue3,mm_jungle_spider]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+~roll_tide;
+~roll_tide;
+~roll_tide;
+
+[ai_queue3,mm_jungle_snake]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
+~roll_tide;
+~roll_tide;
+def_int $random = random(2);
+if ($random < 1) {
+    ~roll_tide;
+}
+
+[ai_queue3,mm_jungle_scorpion]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+~roll_tide;
+~roll_tide;
+
+[ai_queue3,mm_warehouse_spider]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+def_int $random = random(2);
+if ($random < 1) {
+    ~roll_tide;
+}
+
+[ai_queue3,mm_jungle_bird_blue]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
+~roll_tide;
+
+[ai_queue3,mm_jungle_bird_green]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
+~roll_tide;
+def_int $random = random(2);
+if ($random < 1) {
+    ~roll_tide;
+}

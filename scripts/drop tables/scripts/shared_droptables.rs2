@@ -1,69 +1,107 @@
 // Name leaked
-[proc,randomherb]()(namedobj, int) 
+[proc,randomherb]()(namedobj, int)
 def_int $random = 0;
 
 $random = random(132);
 
-// drops 3-5 noted vials of water
-obj_add(npc_coord, cert_vial_water, calc(2 + random(3)), ^lootdrop_duration); 
+// drops 2-4 noted vials of water
+obj_add(npc_coord, cert_vial_water, calc(2 + random(3)), ^lootdrop_duration);
 
 // Noted herbs/secondaries
 if ($random < 32) {
     $random = random(2);
+
     if ($random < 1) {
-        return (cert_unidentified_guam, 14);
-    }else {
-        return (cert_eye_of_newt, calc(10 + random(4)) );
+        return(cert_unidentified_guam, 14);
+    } else {
+        return(cert_eye_of_newt, calc(10 + random(4)));
     }
 } else if ($random < 56) {
     $random = random(2);
+
     if ($random < 1) {
-        return (cert_unidentified_marentill, 13);
-    }else {
-        return (cert_unicorn_horn, calc(9 + random(4)) );
+        return(cert_unidentified_marentill, 13);
+    } else {
+        return(cert_unicorn_horn, calc(9 + random(4)));
     }
 } else if ($random < 74) {
     $random = random(2);
-    if ($random < 1) { return (cert_unidentified_tarromin, 12); }
-    else { return (cert_limpwurt_root, calc(8 + random(4)) ); }
+
+    if ($random < 1) {
+        return(cert_unidentified_tarromin, 12);
+    } else {
+        return(cert_limpwurt_root, calc(8 + random(4)));
+    }
 } else if ($random < 88) {
     $random = random(2);
-    if ($random < 1) {return (cert_unidentified_harralander, 11);}
-    else {return (cert_red_spiders_eggs, calc(7 + random(4)) );}
+
+    if ($random < 1) {
+        return(cert_unidentified_harralander, 11);
+    } else {
+        return(cert_red_spiders_eggs, calc(7 + random(4)));
+    }
 } else if ($random < 99) {
     $random = random(2);
-    if ($random < 1) {return (cert_unidentified_ranarr, 10);}
-    else { return (cert_snape_grass, calc(6 + random(4)) );}
+
+    if ($random < 1) {
+        return(cert_unidentified_ranarr, 10);
+    } else {
+        return(cert_snape_grass, calc(6 + random(4)));
+    }
 } else if ($random < 107) {
     $random = random(2);
-    if ($random < 1) {return (cert_unidentified_irit, 9);}
-    else {return (cert_eye_of_newt, calc(5 + random(4)) );}
+
+    if ($random < 1) {
+        return(cert_unidentified_irit, 9);
+    } else {
+        return(cert_eye_of_newt, calc(5 + random(4)));
+    }
 } else if ($random < 113) {
     $random = random(2);
-    if ($random < 1) {return (cert_unidentified_avantoe, 8);}
-    else {return (cert_mortmyremushroom, calc(5 + random(3)) );} 
+
+    if ($random < 1) {
+        return(cert_unidentified_avantoe, 8);
+    } else {
+        return(cert_mortmyremushroom, calc(5 + random(3)));
+    }
 } else if ($random < 118) {
     $random = random(2);
-    if ($random < 1) {return (cert_unidentified_kwuarm, 7);}
-    else {return (cert_limpwurt_root, calc(4 + random(3)) );}
+
+    if ($random < 1) {
+        return(cert_unidentified_kwuarm, 7);
+    } else {
+        return(cert_limpwurt_root, calc(4 + random(3)));
+    }
 } else if ($random < 122) {
     $random = random(2);
-    if ($random < 1) {return (cert_unidentified_cadantine, 6);}
-    else {return (cert_white_berries, calc(4 + random(2)) );}
+
+    if ($random < 1) {
+        return(cert_unidentified_cadantine, 6);
+    } else {
+        return(cert_white_berries, calc(4 + random(2)));
+    }
 } else if ($random < 125) {
     $random = random(2);
-    if ($random < 1) {return (cert_unidentified_lantadyme, 5);}
-    else {return (cert_blue_dragon_scale, calc(3 + random(2)) );}
+
+    if ($random < 1) {
+        return(cert_unidentified_lantadyme, 5);
+    } else {
+        return(cert_blue_dragon_scale, calc(3 + random(2)));
+    }
 } else if ($random < 128) {
-    return (cert_unidentified_toadflax, 4);
+    return(cert_unidentified_toadflax, 4);
 } else if ($random < 130) {
     $random = random(2);
-    if ($random < 1) {return (cert_unidentified_dwarf_weed, 3);}
-    else {return (cert_wine_of_zamorak, calc(2 + random(2)) );}
+
+    if ($random < 1) {
+        return(cert_unidentified_dwarf_weed, 3);
+    } else {
+        return(cert_wine_of_zamorak, calc(2 + random(2)));
+    }
 } else if ($random < 131) {
-    return (cert_unidentified_snapdragon, 2);
+    return(cert_unidentified_snapdragon, 2);
 } else if ($random < 132) {
-    return (cert_unidentified_torstol, 1);
+    return(cert_unidentified_torstol, 1);
 }
 
 // Name leaked
@@ -81,7 +119,7 @@ if ($random < 32) {
 } else if ($random < 48) {
     return (uncut_emerald, 1);
 } else if ($random < 56) {
-    return (uncut_ruby, 1); 
+    return (uncut_ruby, 1);
 } else if ($random < 58) {
     return (uncut_diamond, 1);
 } else if ($random < 59) {
@@ -198,27 +236,27 @@ if ($random < 3) {
 } else if ($random < 29) {
     obj_add(npc_coord, mindrune, 100, ^lootdrop_duration);
 } else if ($random < 32) {
-    obj_add(npc_coord, cert_jug_water, 10, ^lootdrop_duration);
+    obj_add(npc_coord, cert_jug_water, 10, 600);
 } else if ($random < 39) {
-    obj_add(npc_coord, cert_grapes, 5, ^lootdrop_duration);
+    obj_add(npc_coord, cert_grapes, 5, 600);
 } else if ($random < 48) {
-    obj_add(npc_coord, cert_coal, 5, ^lootdrop_duration);
+    obj_add(npc_coord, cert_coal, 5, 600);
 } else if ($random < 52) {
-    obj_add(npc_coord, cert_seaweed, 5, ^lootdrop_duration);
+    obj_add(npc_coord, cert_seaweed, 5, 600);
 } else if ($random < 55) {
-    obj_add(npc_coord, cert_gold_ore, 5, ^lootdrop_duration);
+    obj_add(npc_coord, cert_gold_ore, 5, 600);
 } else if ($random < 57) {
-    obj_add(npc_coord, cert_muddy_key, 2, ^lootdrop_duration);
+    obj_add(npc_coord, cert_muddy_key, 2, 600);
 } else if ($random < 63) {
-    obj_add(npc_coord, rune_knife_p, 30, ^lootdrop_duration);
+    obj_add(npc_coord, rune_knife_p, 30, 600);
 } else if ($random < 70) {
-    obj_add(npc_coord, cert_bucket_sand, 5, ^lootdrop_duration);
+    obj_add(npc_coord, cert_bucket_sand, 5, 600);
 } else if ($random < 78) {
-    obj_add(npc_coord, mithril_dart_tip, 45, ^lootdrop_duration);
+    obj_add(npc_coord, mithril_dart_tip, 45, 600);
 } else if ($random < 84) {
-    obj_add(npc_coord, cert_mithril_bar, 5, ^lootdrop_duration);
+    obj_add(npc_coord, cert_mithril_bar, 5, 600);
 } else if ($random < 85) {
-    obj_add(npc_coord, cert_adamantite_bar, 5, ^lootdrop_duration);
+    obj_add(npc_coord, cert_adamantite_bar, 5, 600);
 } else if ($random < 90) {
     obj_add(npc_coord, cert_uncooked_redberry_pie, 1, ^lootdrop_duration);
 } else if ($random < 95) {
@@ -233,13 +271,13 @@ if ($random < 3) {
 def_int $random = 0;
 $random = random(100);
 
-if ($random < 1) { 
+if ($random < 1) {
     obj_add(npc_coord, poisoned_dagger_p, 1, 600);
     session_log(^log_adventure, "Defeated a <npc_name> and received a Poisoned dagger(p)!");
-} if ($random < 18) { 
+} if ($random < 18) {
     ~rare_roll;
-} else { 
-    obj_add(npc_coord, dart_poisoned_p, 1000, ^lootdrop_duration);
+} else {
+    obj_add(npc_coord, dart_poisoned_p, 1000, 600);
 }
 
 
@@ -308,6 +346,7 @@ if ($random < 75) {
                                             );
         if ($god_capes_obtained > 0) {
             $random = random(3);
+
             if ($random < 1) {
                 obj_add(npc_coord, zamorak_cape, 1, 600);
             } else if ($random < 2) {
@@ -341,7 +380,7 @@ if ($random < 75) {
     } else if ($random < 254) {
         obj_add(npc_coord, cert_bigoysterpearls, 1, ^lootdrop_duration);
     } else if ($random < 255) {
-        obj_add(npc_coord, cert_muddy_key, 1, ^lootdrop_duration);
+        obj_add(npc_coord, cert_muddy_key, 1, 600);
     } else if ($random < 256) {
         obj_add(npc_coord, arravcertificate, 1, ^lootdrop_duration);
     } else if ($random < 257) {
@@ -349,9 +388,9 @@ if ($random < 75) {
     } else if ($random < 258) {
         obj_add(npc_coord, ruined_chompy, 1, ^lootdrop_duration);
     } else if ($random < 260) {
-        obj_add(npc_coord, agilityarena_ticket, calc(2 + random(3)), ^lootdrop_duration);
+        obj_add(npc_coord, agilityarena_ticket, calc(2 + random(3)), 600);
     } else if ($random < 269) {
-        obj_add(npc_coord, mithril_seed, calc(2 + random(3)), ^lootdrop_duration);
+        obj_add(npc_coord, mithril_seed, calc(2 + random(3)), 600);
     } else if ($random < 270) {
         obj_add(npc_coord, hollow_bark, 1, ^lootdrop_duration);
     } else if ($random < 271) {
@@ -368,10 +407,11 @@ if ($random < 75) {
         obj_add(npc_coord, viking_tankard_empty, 1, ^lootdrop_duration);
     }
 } else if ($random < 79) {
-    $random = random(11);
+    $random = random(12);
 
     if ($random < 4) {
         $random = random(21);
+
         if ($random < 1) {
             obj_add(npc_coord, viking_cloak_green, 1, ^lootdrop_duration);
         } else if ($random < 2) {
@@ -417,6 +457,7 @@ if ($random < 75) {
         }
     } else if ($random < 8) {
         $random = random(25);
+
         if ($random < 1) {
             obj_add(npc_coord, wolfenboots_grey, 1, ^lootdrop_duration);
         } else if ($random < 2) {
@@ -470,6 +511,7 @@ if ($random < 75) {
         }
     } else if ($random < 10) {
         $random = random(20);
+
         if ($random < 1) {
             obj_add(npc_coord, gnome_boots_pink, 1, ^lootdrop_duration);
         } else if ($random < 2) {
@@ -511,8 +553,9 @@ if ($random < 75) {
         } else if ($random < 20) {
             obj_add(npc_coord, gnome_hat_turquoise, 1, ^lootdrop_duration);
         }
-    } else if ($random < 11) {
+    } else if ($random < 12) {
         $random = random(9);
+
         if ($random < 1) {
             obj_add(npc_coord, snelm_round_swamp, 1, ^lootdrop_duration);
         } else if ($random < 2) {
@@ -539,946 +582,14 @@ if ($random < 75) {
     ~strong_boi_roll;
 }
 
-
-// higher level/wilderness monster drop table
-[proc,strong_boi_roll]()(namedobj, int)
-def_int $random = 0;
-def_boolean $dropped = false;
-
-while ($dropped = false) {
-    $dropped = true;
-    $random = random(100);
-
-    if ($random < 6) {
-        $random = random(10);
-        if ($random < 9) {
-            obj_add(npc_coord, mcannonball, calc(15 + random(14)), ^lootdrop_duration);
-        } else{
-            obj_add(npc_coord, mcannonball, calc(30 + random(29)), ^lootdrop_duration);
-        }
-    } else if ($random < 25) {
-        $random = random(10);
-        if ($random < 7) {
-                obj_add(npc_coord, agilityarena_ticket, calc(2 + random(3)), ^lootdrop_duration);
-        } else {
-                obj_add(npc_coord, agilityarena_ticket, calc(6 + random(9)), ^lootdrop_duration);
-        }
-    } else if ($random < 36) {
-        $random = random(10);
-        if ($random < 9) {
-            obj_add(npc_coord, archery_ticket, calc(25 + random(50)), ^lootdrop_duration);
-        } else {
-            obj_add(npc_coord, archery_ticket, calc(75 + random(75)), ^lootdrop_duration);
-        }
-    } else if ($random < 41) {
-        ~quest_junk_table;
-    } else if ($random < 46) {
-        obj_add(npc_coord, macro_genilamp, 1, 600);
-    } else if ($random < 48) {
-        $random = random(35);
-        if ($random < 5) {
-            obj_add(npc_coord, growncatobject, 1, ^lootdrop_duration);
-        } else if ($random < 10) {
-            obj_add(npc_coord, growncatobject_light, 1, ^lootdrop_duration);
-        } else if ($random < 15) {
-            obj_add(npc_coord, growncatobject_bluegrey, 1, ^lootdrop_duration);
-        } else if ($random < 20) {
-            obj_add(npc_coord, growncatobject_brown, 1, ^lootdrop_duration);
-        } else if ($random < 30) {
-            obj_add(npc_coord, growncatobject_black, 1, ^lootdrop_duration);
-        } else if ($random < 35) {
-            obj_add(npc_coord, growncatobject_browngrey, 1, ^lootdrop_duration);
-        }
-    } else if ($random < 50) {
-        ~roll_food;
-    } else if ($random < 54) {
-        obj_add(npc_coord, ~randomherb, ^lootdrop_duration);
-    } else if ($random < 67) {
-        $dropped = ~useful_quest_items;
-    } else if ($random < 69) {
-        ~chompy_hat_get;
-    } else if ($random < 70) {
-        ~unobtain_roll;
-    } else {
-        ~lucky_draw;
-    }
-}
-
-// Check under your seats everyone! You (might) get a chompy bird hunting hat! You (might) get a chompy bird hunting hat! You get (might) a chompy bird hunting hat!
-[proc,chompy_hat_get]()(namedobj, int)
-def_obj $obj1 = inv_getobj(worn, ^wearpos_hat);
-def_int $cbhat18_total = ~chompy_hat_total;
-
-if ( $cbhat18_total > 0 ){
-    def_int $random = 0;
-    def_int $prestige = 0;
-
-    if ( $cbhat18_total = 1 ){
-        $random = random(3);
-    } else if ( $cbhat18_total = 2 ){
-        $random = random(7);
-        $prestige = 18;
-        if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) >= $prestige ){
-            ~superrare_getitem;
-        } else if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc($prestige - 1) ){
-            mes("Guthix restores balance by giving you another display tea.");
-            return(~give_display_tea);   
-        } else{
-            mes("You need to collect more tea to complete chompy hat prestige mode.");
-        }
-    } else if ( $cbhat18_total = 3 ){
-        $random = random(10);
-        $prestige = 36;
-
-        if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) >= $prestige ){
-            ~superrare_getitem;
-            ~superrare_getitem;
-        } else if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc($prestige - 1) ){
-            mes("Guthix restores balance by giving you another display tea.");
-            return(~give_display_tea);   
-        } else{
-            mes("You need to collect more tea to complete chompy hat prestige mode.");
-        }
-    } else if ( $cbhat18_total = 4 ){
-        $random = random(12);
-        $prestige = 54;
-        if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) >= $prestige ){
-            ~superrare_getitem;
-            ~superrare_getitem;
-        } else if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc($prestige - 1) ){
-            mes("Guthix restores balance by giving you another display tea.");
-            return(~give_display_tea);   
-        } else{
-            mes("You need to collect more tea to complete chompy hat prestige mode.");
-        }
-    } else if ( $cbhat18_total = 5 ){
-        $random = calc(random(40) / 3);
-        $prestige = 72;
-        if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) >= $prestige ){
-            ~superrare_getitem;
-            ~superrare_getitem;
-        } else if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc($prestige - 1) ){
-            mes("Guthix restores balance by giving you another display tea.");
-            return(~give_display_tea);   
-        } else{
-            mes("You need to collect more tea to complete chompy hat prestige mode.");
-        }
-    } else if ( $cbhat18_total = 6 ){
-        $random = calc(random(128) / 9);
-        $prestige = 90;
-        if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) >= $prestige ){
-            ~superrare_getitem;
-            ~superrare_getitem;
-        } else if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc($prestige - 1) ){
-            mes("Guthix restores balance by giving you another display tea.");
-            return(~give_display_tea);    
-        } else{
-            mes("You need to collect more tea to complete chompy hat prestige mode.");
-        }
-    } else if ( $cbhat18_total = 7 ){
-        $random = calc(random(400) / 27);
-        $prestige = 108;
-        if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) >= $prestige ){
-            ~superrare_getitem;
-            ~superrare_getitem;
-        } else if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc($prestige - 1) ){
-            mes("Guthix restores balance by giving you another display tea.");
-            return(~give_display_tea);   
-        } else{
-            mes("You need to collect more tea to complete chompy hat prestige mode.");
-        }
-    } else if ( $cbhat18_total = 8 ){
-        $random = calc(random(1232) / 81);
-        $prestige = 126;
-        if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) >= $prestige ){
-            ~superrare_getitem;
-            ~superrare_getitem;
-        } else if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc($prestige - 1) ){
-            mes("Guthix restores balance by giving you another display tea.");
-            return(~give_display_tea);   
-        } else{
-            mes("You need to collect more tea to complete chompy hat prestige mode.");
-        }
-    } else if ( $cbhat18_total = 9 ){
-        $random = calc(random(3760) / 243);
-        $prestige = 144;
-        if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) >= $prestige ){
-            ~superrare_getitem;
-            ~superrare_getitem;
-        } else if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc($prestige - 1) ){
-            mes("Guthix restores balance by giving you another display tea.");
-            return(~give_display_tea);   
-        } else{
-            mes("You need to collect more tea to complete chompy hat prestige mode.");
-        }
-    } else if ( $cbhat18_total = 10 ){
-        $random = calc(random(11408) / 729);
-        $prestige = 162;
-        if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) >= $prestige ){
-            ~superrare_getitem;
-            ~superrare_getitem;
-            ~superrare_getitem;
-        } else if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc($prestige - 1) ){
-            mes("Guthix restores balance by giving you another display tea.");
-            return(~give_display_tea);   
-        } else{
-            mes("You need to collect more tea to complete chompy hat prestige mode.");
-        }
-    } else if ( $cbhat18_total >= 11 ){
-        $random = random(50);
-        $prestige = 180;
-        if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) >= $prestige ){
-            ~superrare_getitem;
-            ~superrare_getitem;
-            ~superrare_getitem;
-        } else if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc($prestige - 1) ){
-            mes("Guthix restores balance by giving you another display tea.");
-            return(~give_display_tea);   
-        } else{
-            mes("You need to collect more tea to complete chompy hat prestige mode.");
-        }
-        return(~superrare_getitem);
-    }
-    if ($random < 1) {
-        mes("You get a chompy hat!");
-            if (    ( $obj1 = cbhat17 | calc( inv_total(inv, cbhat17) + inv_total(bank, cbhat17) ) > 0 ) & 
-                    ( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) >= calc(17 + $prestige) )    
-                    ) {
-                if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(17 + $prestige))){
-                    ~give_display_tea;
-                } else{
-                    mes("You already have enough tea.");
-                    obj_add(npc_coord, display_tea, 1, ^lootdrop_duration);
-                }
-                obj_add(npc_coord, cbhat18, 1, 600);
-                if($prestige = 0 ){
-                    session_log(^log_adventure, "Defeated a <npc_name> and received a Chompy Bird Hat!");
-                } else if($prestige = 18 ){
-                    session_log(^log_adventure, "Defeated a <npc_name> and received a second Chompy Bird Hat!");
-                } else if($prestige = 36 ){
-                    session_log(^log_adventure, "Defeated a <npc_name> and received a third Chompy Bird Hat!");
-                } else if($prestige = 54 ){
-                    session_log(^log_adventure, "Defeated a <npc_name> and received a fourth Chompy Bird Hat!");
-                } else if($prestige = 72 ){
-                    session_log(^log_adventure, "Defeated a <npc_name> and received a fifth Chompy Bird Hat!");
-                } else if($prestige = 90 ){
-                    session_log(^log_adventure, "Defeated a <npc_name> and received a sixth Chompy Bird Hat!");
-                }
-            } else if ( $obj1 = cbhat16 | calc( inv_total(inv, cbhat16) + inv_total(bank, cbhat16) ) > 0 ) {                  
-                if ( (calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) > calc(15 + $prestige)) ){
-                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(16 + $prestige))){
-                        ~give_display_tea;
-                    } else{
-                        mes("You already have enough tea.");
-                        obj_add(npc_coord, display_tea, 1, ^lootdrop_duration);
-                    }
-                    obj_add(npc_coord, cbhat17, 1, 600);
-                } else{
-                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(15 + $prestige))){
-                        mes("You have a sneaking suspicion you would have received another chompy hat.");
-                        ~give_display_tea;
-                    } else{
-                        mes("Oh no, you don't have enough tea! Drop any black Archer chompy hats you own.");
-                    }
-                }
-            } else if ( $obj1 = cbhat15 | calc( inv_total(inv, cbhat15) + inv_total(bank, cbhat15) ) > 0 ) {                  
-                if ( (calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) > calc(14 + $prestige)) ){
-                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(15 + $prestige))){
-                        ~give_display_tea;
-                    } else{
-                        mes("You already have enough tea.");
-                        obj_add(npc_coord, display_tea, 1, ^lootdrop_duration);
-                    }
-                    obj_add(npc_coord, cbhat16, 1, 600);
-                } else{
-                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(14 + $prestige))){
-                        mes("You have a sneaking suspicion you would have received another chompy hat.");
-                        ~give_display_tea;
-                    } else{
-                        mes("Oh no, you don't have enough tea! Drop any red Archer chompy hats you own.");
-                    }
-                }
-            } else if ( $obj1 = cbhat14 | calc( inv_total(inv, cbhat14) + inv_total(bank, cbhat14) ) > 0 ) {                  
-                if ( (calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) > calc(13 + $prestige)) ){
-                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(14 + $prestige))){
-                        ~give_display_tea;
-                    } else{
-                        mes("You already have enough tea.");
-                        obj_add(npc_coord, display_tea, 1, ^lootdrop_duration);
-                    }
-                    obj_add(npc_coord, cbhat15, 1, 600);
-                } else{
-                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(13 + $prestige))){
-                        mes("You have a sneaking suspicion you would have received another chompy hat.");
-                        ~give_display_tea;
-                    } else{
-                        mes("Oh no, you don't have enough tea! Drop any green Expert chompy hats you own.");
-                    }
-                }
-            } else if ( $obj1 = cbhat13 | calc( inv_total(inv, cbhat13) + inv_total(bank, cbhat13) ) > 0 ) {                  
-                if ( (calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) > calc(12 + $prestige)) ){
-                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(13 + $prestige))){
-                        ~give_display_tea;
-                    } else{
-                        mes("You already have enough tea.");
-                        obj_add(npc_coord, display_tea, 1, ^lootdrop_duration);
-                    }
-                    obj_add(npc_coord, cbhat14, 1, 600);
-                } else{
-                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(12 + $prestige))){
-                        mes("You have a sneaking suspicion you would have received another chompy hat.");
-                        ~give_display_tea;
-                    } else{
-                        mes("Oh no, you don't have enough tea! Drop any white Expert chompy hats you own.");
-                    }
-                }
-            } else if ( $obj1 = cbhat12 | calc( inv_total(inv, cbhat12) + inv_total(bank, cbhat12) ) > 0 ) {                  
-                if ( (calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) > calc(11 + $prestige)) ){
-                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(12 + $prestige))){
-                        ~give_display_tea;
-                    } else{
-                        mes("You already have enough tea.");
-                        obj_add(npc_coord, display_tea, 1, ^lootdrop_duration);
-                    }
-                    obj_add(npc_coord, cbhat13, 1, 600);
-                } else{
-                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(11 + $prestige))){
-                        mes("You have a sneaking suspicion you would have received another chompy hat.");
-                        ~give_display_tea;
-                    } else{
-                        mes("Oh no, you don't have enough tea! Drop any yellow Bowmaster chompy hats you own.");
-                    }
-                }
-            } else if ( $obj1 = cbhat11 | calc( inv_total(inv, cbhat11) + inv_total(bank, cbhat11) ) > 0 ) {                  
-                if ( (calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) > calc(10 + $prestige)) ){
-                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(11 + $prestige))){
-                        ~give_display_tea;
-                    } else{
-                        mes("You already have enough tea.");
-                        obj_add(npc_coord, display_tea, 1, ^lootdrop_duration);
-                    }
-                    obj_add(npc_coord, cbhat12, 1, 600);
-                } else{
-                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(10 + $prestige))){
-                        mes("You have a sneaking suspicion you would have received another chompy hat.");
-                        ~give_display_tea;
-                    } else{
-                        mes("Oh no, you don't have enough tea! Drop any blue Bowmaster chompy hats you own.");
-                    }
-                }
-            } else if ( $obj1 = cbhat10 | calc( inv_total(inv, cbhat10) + inv_total(bank, cbhat10) ) > 0 ) {                  
-                if ( (calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) > calc(9 + $prestige)) ){
-                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(10 + $prestige))){
-                        ~give_display_tea;
-                    } else{
-                        mes("You already have enough tea.");
-                        obj_add(npc_coord, display_tea, 1, ^lootdrop_duration);
-                    }
-                    obj_add(npc_coord, cbhat11, 1, 600);
-                } else{
-                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(9 + $prestige))){
-                        mes("You have a sneaking suspicion you would have received another chompy hat.");
-                        ~give_display_tea;
-                    } else{
-                        mes("Oh no, you don't have enough tea! Drop any black Forester chompy hats you own.");
-                    }
-                }
-            } else if ( $obj1 = cbhat9 | calc( inv_total(inv, cbhat9) + inv_total(bank, cbhat9) ) > 0 ) {                  
-                if ( (calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) > calc(8 + $prestige)) ){
-                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(9 + $prestige))){
-                        ~give_display_tea;
-                    } else{
-                        mes("You already have enough tea.");
-                        obj_add(npc_coord, display_tea, 1, ^lootdrop_duration);
-                    }
-                    obj_add(npc_coord, cbhat10, 1, 600);
-                } else{
-                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(8 + $prestige))){
-                        mes("You have a sneaking suspicion you would have received another chompy hat.");
-                        ~give_display_tea;
-                    } else{
-                        mes("Oh no, you don't have enough tea! Drop any red Forester chompy hats you own.");
-                    }
-                }
-            } else if ( $obj1 = cbhat8 | calc( inv_total(inv, cbhat8) + inv_total(bank, cbhat8) ) > 0 ) {                  
-                if ( (calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) > calc(7 + $prestige)) ){
-                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(8 + $prestige))){
-                        ~give_display_tea;
-                    } else{
-                        mes("You already have enough tea.");
-                        obj_add(npc_coord, display_tea, 1, ^lootdrop_duration);
-                    }
-                    obj_add(npc_coord, cbhat9, 1, 600);
-                } else{
-                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(7 + $prestige))){
-                        mes("You have a sneaking suspicion you would have received another chompy hat.");
-                        ~give_display_tea;
-                    } else{
-                        mes("Oh no, you don't have enough tea! Drop any green Woodsman chompy hats you own.");
-                    }
-                }
-            } else if ( $obj1 = cbhat7 | calc( inv_total(inv, cbhat7) + inv_total(bank, cbhat7) ) > 0 ) {                  
-                if ( (calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) > calc(6 + $prestige)) ){
-                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(7 + $prestige))){
-                        ~give_display_tea;
-                    } else{
-                        mes("You already have enough tea.");
-                        obj_add(npc_coord, display_tea, 1, ^lootdrop_duration);
-                    }
-                    obj_add(npc_coord, cbhat8, 1, 600);
-                } else{
-                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(6 + $prestige))){
-                        mes("You have a sneaking suspicion you would have received another chompy hat.");
-                        ~give_display_tea;
-                    } else{
-                        mes("Oh no, you don't have enough tea! Drop any white Woodsman chompy hats you own.");
-                    }
-                }
-            } else if ( $obj1 = cbhat6 | calc( inv_total(inv, cbhat6) + inv_total(bank, cbhat6) ) > 0 ) {                  
-                if ( (calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) > calc(5 + $prestige)) ){
-                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(6 + $prestige))){
-                        ~give_display_tea;
-                    } else{
-                        mes("You already have enough tea.");
-                        obj_add(npc_coord, display_tea, 1, ^lootdrop_duration);
-                    }
-                    obj_add(npc_coord, cbhat7, 1, 600);
-                } else{
-                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(5 + $prestige))){
-                        mes("You have a sneaking suspicion you would have received another chompy hat.");
-                        ~give_display_tea;
-                    } else{
-                        mes("Oh no, you don't have enough tea! Drop any yellow Marksman chompy hats you own.");
-                    }
-                }
-            } else if ( $obj1 = cbhat5 | calc( inv_total(inv, cbhat5) + inv_total(bank, cbhat5) ) > 0 ) {                  
-                if ( (calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) > calc(4 + $prestige)) ){
-                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(5 + $prestige))){
-                        ~give_display_tea;
-                    } else{
-                        mes("You already have enough tea.");
-                        obj_add(npc_coord, display_tea, 1, ^lootdrop_duration);
-                    }
-                    obj_add(npc_coord, cbhat6, 1, 600);
-                } else{
-                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(4 + $prestige))){
-                        mes("You have a sneaking suspicion you would have received another chompy hat.");
-                        ~give_display_tea;
-                    } else{
-                        mes("Oh no, you don't have enough tea! Drop any blue Marksman chompy hats you own.");
-                    }
-                }
-            } else if ( $obj1 = cbhat4 | calc( inv_total(inv, cbhat4) + inv_total(bank, cbhat4) ) > 0 ) {                  
-                if ( (calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) > calc(3 + $prestige)) ){
-                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(4 + $prestige))){
-                        ~give_display_tea;
-                    } else{
-                        mes("You already have enough tea.");
-                        obj_add(npc_coord, display_tea, 1, ^lootdrop_duration);
-                    }
-                    obj_add(npc_coord, cbhat5, 1, 600);
-                } else{
-                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(3 + $prestige))){
-                        mes("You have a sneaking suspicion you would have received another chompy hat.");
-                        ~give_display_tea;
-                    } else{
-                        mes("Oh no, you don't have enough tea! Drop any black Yeoman chompy hats you own.");
-                    }
-                }
-            } else if ( $obj1 = cbhat3 | calc( inv_total(inv, cbhat3) + inv_total(bank, cbhat3) ) > 0 ) {                  
-                if ( (calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) > calc(2 + $prestige)) ){
-                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(3 + $prestige))){
-                        ~give_display_tea;
-                    } else{
-                        mes("You already have enough tea.");
-                        obj_add(npc_coord, display_tea, 1, ^lootdrop_duration);
-                    }
-                    obj_add(npc_coord, cbhat4, 1, 600);
-                } else{
-                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(2 + $prestige))){
-                        mes("You have a sneaking suspicion you would have received another chompy hat.");
-                        ~give_display_tea;
-                    } else{
-                        mes("Oh no, you don't have enough tea! Drop any red Yeoman chompy hats you own.");
-                    }
-                }
-            } else if ( $obj1 = cbhat2 | calc( inv_total(inv, cbhat2) + inv_total(bank, cbhat2) ) > 0 ) {                  
-                if ( (calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) > calc(1 + $prestige)) ){
-                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(2 + $prestige))){
-                        ~give_display_tea;
-                    } else{
-                        mes("You already have enough tea.");
-                        obj_add(npc_coord, display_tea, 1, ^lootdrop_duration);
-                    }
-                    obj_add(npc_coord, cbhat3, 1, 600);
-                } else{
-                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(1 + $prestige))){
-                        mes("You have a sneaking suspicion you would have received another chompy hat.");
-                        ~give_display_tea;
-                    } else{
-                        mes("Oh no, you don't have enough tea! Drop any green Bowman chompy hats you own.");
-                    }
-                }
-            } else if ( $obj1 = cbhat1 | calc( inv_total(inv, cbhat1) + inv_total(bank, cbhat1) ) > 0 ) {                  
-                if ( (calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) > $prestige) ){
-                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(1 + $prestige))){
-                        ~give_display_tea;
-                    } else{
-                        mes("You already have enough tea.");
-                        obj_add(npc_coord, display_tea, 1, ^lootdrop_duration);
-                    }
-                    obj_add(npc_coord, cbhat2, 1, 600);
-                } else if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = $prestige)){
-                    mes("You have a sneaking suspicion you would have received another chompy hat.");
-                    ~give_display_tea;
-                }
-            } else if ((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = $prestige)) {
-                ~give_display_tea;
-                mes("Congratulations. You have reached the next chompy hat prestige.");
-                mes("Pick up new chompy hat drops and discard lower tiers.");
-                mes("(Do NOT drop your yellow Expert chompy hats!)");
-                mes("Keep at least one inventory slot free for display teas.");
-                mes("These must be kept in your bank or inventory to progress. Best of luck!");
-                obj_add(npc_coord, cbhat1, 1, 600);
-            } else{
-                obj_add(npc_coord, cbhat1, 1, 600);
-            }
-    }else{
-         ~roll_food;
-    }
-} else if (($cbhat18_total = 0) &
-           (calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = 0)) { // no hat and no tea
-        if (($obj1 = cbhat17 | inv_total(inv, cbhat17) > 0 | inv_total(bank, cbhat17) > 0)) {
-            obj_add(npc_coord, cbhat18, 1, 600);
-            session_log(^log_adventure, "Defeated a <npc_name> and received a Chompy Bird Hat!");
-        } else if (($obj1 = cbhat16 | inv_total(inv, cbhat16) > 0 | inv_total(bank, cbhat16) > 0)) {
-            obj_add(npc_coord, cbhat17, 1, 600);
-        } else if (($obj1 = cbhat15 | inv_total(inv, cbhat15) > 0 | inv_total(bank, cbhat15) > 0)) {
-            obj_add(npc_coord, cbhat16, 1, 600);
-        } else if (($obj1 = cbhat14 | inv_total(inv, cbhat14) > 0 | inv_total(bank, cbhat14) > 0)) {
-            obj_add(npc_coord, cbhat15, 1, 600);
-        } else if (($obj1 = cbhat13 | inv_total(inv, cbhat13) > 0 | inv_total(bank, cbhat13) > 0)) {
-            obj_add(npc_coord, cbhat14, 1, 600);
-        } else if (($obj1 = cbhat12 | inv_total(inv, cbhat12) > 0 | inv_total(bank, cbhat12) > 0)) {
-            obj_add(npc_coord, cbhat13, 1, 600);
-        } else if (($obj1 = cbhat11 | inv_total(inv, cbhat11) > 0 | inv_total(bank, cbhat11) > 0)) {
-            obj_add(npc_coord, cbhat12, 1, 600);
-        } else if (($obj1 = cbhat10 | inv_total(inv, cbhat10) > 0 | inv_total(bank, cbhat10) > 0)) {
-            obj_add(npc_coord, cbhat11, 1, 600);
-        } else if (($obj1 = cbhat9 | inv_total(inv, cbhat9) > 0 | inv_total(bank, cbhat9) > 0)) {
-            obj_add(npc_coord, cbhat10, 1, 600);
-        } else if (($obj1 = cbhat8 | inv_total(inv, cbhat8) > 0 | inv_total(bank, cbhat8) > 0)) {
-            obj_add(npc_coord, cbhat9, 1, 600);
-        } else if (($obj1 = cbhat7 | inv_total(inv, cbhat7) > 0 | inv_total(bank, cbhat7) > 0)) {
-            obj_add(npc_coord, cbhat8, 1, 600);
-        } else if (($obj1 = cbhat6 | inv_total(inv, cbhat6) > 0 | inv_total(bank, cbhat6) > 0)) {
-            obj_add(npc_coord, cbhat7, 1, 600);
-        } else if (($obj1 = cbhat5 | inv_total(inv, cbhat5) > 0 | inv_total(bank, cbhat5) > 0)) {
-            obj_add(npc_coord, cbhat6, 1, 600);
-        } else if (($obj1 = cbhat4 | inv_total(inv, cbhat4) > 0 | inv_total(bank, cbhat4) > 0)) {
-            obj_add(npc_coord, cbhat5, 1, 600);
-        } else if (($obj1 = cbhat3 | inv_total(inv, cbhat3) > 0 | inv_total(bank, cbhat3) > 0)) {
-            obj_add(npc_coord, cbhat4, 1, 600);
-        } else if (($obj1 = cbhat2 | inv_total(inv, cbhat2) > 0 | inv_total(bank, cbhat2) > 0)) {
-            obj_add(npc_coord, cbhat3, 1, 600);
-        } else if (($obj1 = cbhat1 | inv_total(inv, cbhat1) > 0 | inv_total(bank, cbhat1) > 0)) {
-            obj_add(npc_coord, cbhat2, 1, 600);
-        } else {
-            obj_add(npc_coord, cbhat1, 1, 600);
-        } 
-} else {
-    obj_add(npc_coord, cbhat1, 1, 600);
-    mes("Discard your display teas to start collecting chompy hats."); 
-}
-
-
-[proc,give_display_tea]()(namedobj, int)
-def_int $space = inv_freespace(inv);
-if($space = 0) {
-    mes("You gently set the cup of display tea down... on the ground.");
-}
-inv_add(inv, display_tea, 1);
-
-
-[proc,useful_quest_items]()(boolean)
-def_int $random = 0;
-$random = random(13);
-
-if ($random = 0 & %goblinquest < ^gobdip_complete) {
-    $random = random(3);
-    if ($random < 1) {
-        obj_add(npc_coord, goblin_armour_orange, 1, ^lootdrop_duration);
-    } else if ($random < 2) {
-        obj_add(npc_coord, goblin_armour_darkblue, 1, ^lootdrop_duration);
-    } else if ($random < 3) {
-        obj_add(npc_coord, goblin_armour, 1, ^lootdrop_duration);
-    }
-} else if ($random = 1 & %waterfall_quest < ^waterfall_complete) {
-    obj_add(npc_coord, glarials_urn_full_waterfall_quest, 1, ^lootdrop_duration);
-} else if ($random = 2 & %hetty < ^hetty_complete) {
-    obj_add(npc_coord, rats_tail, 1, ^lootdrop_duration);
-} else if ($random = 3 & ( %fluffs < ^fluffs_complete )){
-    obj_add(npc_coord, seasoned_sardine, 1, ^lootdrop_duration);
-} else if ($random = 4 & %biohazard < ^biohazard_complete) {
-    obj_add(npc_coord, plaguesample, 1, ^lootdrop_duration);
-} else if ($random = 5 & %hunt < ^hunt_complete ) {
-    obj_add(npc_coord, karamja_rum, 1, ^lootdrop_duration);
-} else if ($random = 6 & %scorpcatcher < ^scorpcatcher_complete) {
-    obj_add(npc_coord, scorpioncagefull, 1, ^lootdrop_duration);
-} else if ($random = 7 & %druidquest < ^druid_complete) {
-     $random = random(4);
-    if ($random < 1) {
-        obj_add(npc_coord, enchanted_rat_meat, 1, ^lootdrop_duration);
-    } else if ($random < 2) {
-        obj_add(npc_coord, enchanted_beef, 1, ^lootdrop_duration);
-    } else if ($random < 3) {
-        obj_add(npc_coord, enchanted_bear_meat, 1, ^lootdrop_duration);
-    } else if ($random < 4) {
-        obj_add(npc_coord, enchanted_chicken, 1, ^lootdrop_duration);
-    }
-} else if ($random = 8 & %elenaquest < ^elena_complete) {
-    obj_add(npc_coord, hangover_cure, 1, ^lootdrop_duration);
-} else if ($random = 9 & %desertrescue < ^desertrescue_complete) {
-    obj_add(npc_coord, thprotodart, 1, ^lootdrop_duration);
-} else if ($random = 10 & ( %haunted < ^haunted_complete )) {
-    obj_add(npc_coord, oil_can, 1, ^lootdrop_duration);
-} else if ($random = 11 & %upass < ^upass_complete) {
-    obj_add(npc_coord, old_journal, 1, ^lootdrop_duration);
-} else if ($random = 12 &  %itwatchtower < ^itwatchtower_complete ) {
-    $random = random(3);
-    if ($random < 1) {
-        obj_add(npc_coord, relicpart1, 1, ^lootdrop_duration);
-    } else if ($random < 2) {
-        obj_add(npc_coord, relicpart2, 1, ^lootdrop_duration);
-    } else if ($random < 3) {
-        obj_add(npc_coord, relicpart3, 1, ^lootdrop_duration);
-    }
-} else{
-    return(false);
-}
-return(true);
-
-// Name unconfirmed
-[proc,roll_food]()(namedobj, int)
-def_int $random = 0;
-$random = random(60);
-
-if ($random < 5) {
-    obj_add(npc_coord, macro_triffidfruit, 1, ^lootdrop_duration); 
-} else if ($random < 25) {
-    obj_add(npc_coord, poison_chalice, 1, ^lootdrop_duration); 
-} else if ($random < 28) {
-    obj_add(npc_coord, ugthanki_kebab_bad, 1, ^lootdrop_duration); 
-} else if ($random < 42) {
-    obj_add(npc_coord, ugthanki_kebab, 1, ^lootdrop_duration);
-} else {
-    obj_add(npc_coord, kebab, 1, ^lootdrop_duration);
-}
-
-[proc,banana_left_next]()(namedobj)
-switch_obj (inv_getobj(worn, ^wearpos_lhand)) {
-    case banana_left : return(banana_left_bronze);
-    case banana_left_bronze : return(banana_left_iron);
-    case banana_left_iron : return(banana_left_steel);
-    case banana_left_steel : return(banana_left_black);
-    case banana_left_black : return(banana_left_mithril);
-    case banana_left_mithril : return(banana_left_adamant);
-    case banana_left_adamant : return(banana_left_rune);
-    case banana_left_rune : return(banana_left_dragon);
-    case default : return(null);
-}
-
-[proc,lucky_draw]()(namedobj, int)
-def_int $random = 0;
-$random = random(50);
-
-if ($random < 4) {
-    obj_add(npc_coord, cert_poison_chalice, 2, ^lootdrop_duration);
-} else if ($random < 10) {
-    $random = random(10);
-    if ($random < 4) {
-        obj_add(npc_coord, cert_ugthanki_kebab, 2, ^lootdrop_duration); 
-    } else {
-        obj_add(npc_coord, cert_kebab, 2, ^lootdrop_duration);
-    }
-} else if ($random < 15) {
-    obj_add(npc_coord, feather, calc(40 + random(90)), ^lootdrop_duration);
-} else if ($random < 19) {
-    obj_add(npc_coord, cert_flax, 10, ^lootdrop_duration);
-} else if ($random < 27) {
-    obj_add(npc_coord, mithril_seed, calc(10 + random(20)), ^lootdrop_duration);
-} else if ($random < 29) {
-    def_namedobj $drop = ~banana_left_next;
-    def_int $rand_banana = 0;
-    switch_obj ($drop) {
-        case banana_left_bronze : $rand_banana = random(3);
-        case banana_left_iron : $rand_banana = random(4);
-        case banana_left_steel : $rand_banana = random(6);
-        case banana_left_black : $rand_banana = random(10);
-        case banana_left_mithril : $rand_banana = random(15);
-        case banana_left_adamant : $rand_banana = random(23);
-        case banana_left_rune : $rand_banana = random(35);
-        case banana_left_dragon : $rand_banana = random(54);
-        case default : $rand_banana = 999;
-    }
-    if ($rand_banana < 1) {
-        session_log(^log_adventure, "Defeated a <npc_name> and received a <oc_name($drop)>!");
-        obj_add(npc_coord, $drop, 1, 600);
-    } else {
-        obj_add(npc_coord, cert_bigoysterpearls, 1, ^lootdrop_duration);
-    }
-} else if ($random < 39) {
-    $random = random(10);
-    if ($random < 9) {
-        obj_add(npc_coord, casket, calc(4 + random(4)), ^lootdrop_duration);
-    } else {
-        obj_add(npc_coord, casket, calc(10 + random(9)), ^lootdrop_duration);
-    } 
-} else if ($random < 41) {
-    ~chompy_hat_get;
-} else if (~chompy_hat_total > 0){
-    ~superrare_getitem;
-} else{
-    ~chompy_hat_get;
-}
-
-
-// Unobtainable item table
-[proc,unobtain_roll]()(namedobj, int)
-def_int $random = 0;
-$random = random(28);
-
-if (inv_total(worn, bunnyears) = 0 & inv_total(inv, bunnyears) = 0 & inv_total(bank, bunnyears) = 0) {
-    obj_add(npc_coord, bunnyears, 1, 600);
-} else if (inv_total(worn, scythe) = 0 & inv_total(inv, scythe) = 0 & inv_total(bank, scythe) = 0) {
-    obj_add(npc_coord, scythe, 1, 600);
-}
-
-if ($random < 1) {
-    $random = random(3);
-    if ($random < 1) {
-        obj_add(npc_coord, crystalshard_dagger, 1, 600);
-    } else if ($random < 2) {
-        obj_add(npc_coord, mm_helper, 1, 600);
-    } else if ($random < 3) {
-        obj_add(npc_coord, obj_4001, 1, 600);
-    }
-} else if ($random < 3) {
-    $random = random(24);
-    if ($random < 1) {
-        obj_add(npc_coord, boardgames_runelink_soulrune, 1, 600);
-    } else if ($random < 2) {
-        obj_add(npc_coord, boardgames_draughts_firerune_king, 1, 600);
-    } else if ($random < 3) {
-        obj_add(npc_coord, boardgames_draughts_waterrune_king, 1, 600);
-    } else if ($random < 4) {
-        obj_add(npc_coord, boardgames_draughts_earthrune_king, 1, 600);
-    } else if ($random < 5) {
-        obj_add(npc_coord, boardgames_draughts_airrune_king, 1, 600);
-    } else if ($random < 6) {
-        obj_add(npc_coord, boardgames_draughts_mindrune_king, 1, 600);
-    } else if ($random < 7) {
-        obj_add(npc_coord, boardgames_draughts_bodyrune_king, 1, 600);
-    } else if ($random < 8) {
-        obj_add(npc_coord, boardgames_draughts_naturerune_king, 1, 600);
-    } else if ($random < 9) {
-        obj_add(npc_coord, boardgames_draughts_chaosrune_king, 1, 600);
-    } else if ($random < 10) {
-        obj_add(npc_coord, boardgames_draughts_lawrune_king, 1, 600);
-    } else if ($random < 11) {
-        obj_add(npc_coord, boardgames_draughts_cosmicrune_king, 1, 600);
-    } else if ($random < 12) {
-        obj_add(npc_coord, boardgames_draughts_bloodrune_king, 1, 600);
-    } else if ($random < 13) {
-        obj_add(npc_coord, boardgames_draughts_soulrune_king, 1, 600);
-    } else if ($random < 14) {
-        obj_add(npc_coord, boardgames_runelink_firerune, 1, 600);
-    } else if ($random < 15) {
-        obj_add(npc_coord, boardgames_runelink_waterrune, 1, 600);
-    } else if ($random < 16) {
-        obj_add(npc_coord, boardgames_runelink_earthrune, 1, 600);
-    } else if ($random < 17) {
-        obj_add(npc_coord, boardgames_runelink_airrune, 1, 600);
-    } else if ($random < 18) {
-        obj_add(npc_coord, boardgames_runelink_mindrune, 1, 600);
-    } else if ($random < 19) {
-        obj_add(npc_coord, boardgames_runelink_bodyrune, 1, 600);
-    } else if ($random < 20) {
-        obj_add(npc_coord, boardgames_runelink_naturerune, 1, 600);
-    } else if ($random < 21) {
-        obj_add(npc_coord, boardgames_runelink_chaosrune, 1, 600);
-    } else if ($random < 22) {
-        obj_add(npc_coord, boardgames_runelink_lawrune, 1, 600);
-    } else if ($random < 23) {
-        obj_add(npc_coord, boardgames_runelink_cosmicrune, 1, 600);
-    } else if ($random < 24) {
-        obj_add(npc_coord, boardgames_runelink_bloodrune, 1, 600);
-    }
-} else if ($random < 5) {
-    obj_add(npc_coord, gauntlets_of_cooking, 1, 600);
-} else if ($random < 7) {
-    obj_add(npc_coord, gauntlets_of_goldsmithing, 1, 600);
-} else if ($random < 9) {
-    obj_add(npc_coord, gauntlets_of_chaos, 1, 600);
-} else if ($random < 11) {
-    obj_add(npc_coord, steel_gauntlets, 1, 600);
-} else if ($random < 13) {
-    obj_add(npc_coord, bullroarer, 1, 600);
-} else if ($random < 15) {
-    obj_add(npc_coord, zqcorpse, 1, 600); 
-} else if ($random < 17) {
-    obj_add(npc_coord, gertrudekittens, 1, 600);
-} else if ($random < 18) {
-    obj_add(npc_coord, felinemedal, 1, 600); 
-} else if ($random < 20) { 
-    obj_add(npc_coord, ice_gloves, 1, 600); 
-} else if ($random < 21) {
-    $random = random(2);
-    if ($random < 1) {
-        obj_add(npc_coord, banana_left, 1, 600);
-    } else if ($random < 2) {
-        obj_add(npc_coord, readbook_dummy, 1, 600);
-    }
-} else if ($random < 22) {
-    $random = random(6);
-    if ($random < 1) {
-        obj_add(npc_coord, dummy_shoe1, 1, 600);
-    } else if ($random < 2) {
-        obj_add(npc_coord, dummy_shoe2, 1, 600);
-    } else if ($random < 3) {
-        obj_add(npc_coord, dummy_shoe3, 1, 600);
-    } else if ($random < 4) {
-        obj_add(npc_coord, dummy_shoe4, 1, 600);
-    } else if ($random < 5) {
-        obj_add(npc_coord, dummy_shoe5, 1, 600);
-    } else if ($random < 6) {
-        obj_add(npc_coord, dummy_shoe6, 1, 600);
-    }
-} else if ($random < 23) {
-    obj_add(npc_coord, 73_enfeeble, 1, 600);
-} else if ($random < 24) {
-    $random = random(4);
-    if ($random < 1) {
-        obj_add(npc_coord, regicide_alchemy_symbol1, 1, 600);
-    } else if ($random < 2) {
-        obj_add(npc_coord, regicide_alchemy_symbol2, 1, 600);
-    } else if ($random < 3) {
-        obj_add(npc_coord, regicide_alchemy_symbol3, 1, 600);
-    } else if ($random < 4) {
-        obj_add(npc_coord, regicide_alchemy_symbol4, 1, 600);
-    }
-} else if ($random < 25) {
-    obj_add(npc_coord, magic_strung_lyre, 1, 600);
-} else if ($random < 26) {
-    obj_add(npc_coord, viking_dummy_coin2, 1, 600);
-} else if ($random < 27) {
-    $random = random(3);
-    if ($random < 1) {
-        obj_add(npc_coord, viking_dummy_lid, 1, 600);
-    } else if ($random < 2) {
-        obj_add(npc_coord, eadgar_fade_to_black_inv, 1, 600);
-    } else if ($random < 3) {
-        obj_add(npc_coord, fade_to_black_inv, 1, 600);
-    }
-} else if ($random < 28) {
-    $random = random(2);
-    if ($random < 1) {
-        obj_add(npc_coord, mm_monkey_magic, 1, 600);
-    } else if ($random < 2) {
-        obj_add(npc_coord, mm_monkey_wrench, 1, 600);
-    }
-}
-
-
-[proc,rare_roll]()(namedobj, int)
-def_namedobj $drop = null;
-def_int $random = 0;
-$random = random(50);
-
-if ($random < 1){
-    $drop = christmas_cracker;
-    inv_add(inv, $drop, 1);
-    session_log(^log_adventure, "Defeated a <npc_name> and received a <oc_name($drop)>!");
-} else{
-    ~edible_roll;
-}
-
-
-[proc,edible_roll]()(namedobj, int)
-def_namedobj $drop = null;
-def_int $random = 0;
-$random = random(2);
-
-if ($random < 1){
-    $drop = easter_egg;
-} else {
-    $drop = pumpkin;
-}
-inv_add(inv, $drop, 1);
-session_log(^log_adventure, "Defeated a <npc_name> and received a <oc_name($drop)>!");
-
-
-[proc,edible_roll_proc]()(namedobj, int)
-def_namedobj $drop = null;
-def_int $random = 0;
-$random = random(2);
-
-if ($random < 1){
-    $drop = cert_easter_egg;
-} else {
-    $drop = cert_pumpkin;
-}
-inv_add(inv, $drop, 1);
-session_log(^log_adventure, "Received a <oc_name($drop)>!");
-
-
-// Gilded drop table
-[proc,roll_gold](int $roll_gold_type)(namedobj)
-def_namedobj $drop = null;
-def_int $random = 0;
-$random = random(1000);
-
-if ($random < 1){
-    switch_int($roll_gold_type) {
-    case 1 : $drop = rune_full_helm_goldplate;
-    case 2 : $drop = rune_plateskirt_goldplate;
-    case 3 : $drop = rune_platelegs_goldplate;
-    case 4 : $drop = rune_kiteshield_goldplate;
-    case 5 : $drop = rune_platebody_goldplate;             
-    }
-}
-return ($drop);
-
-
 [proc,quest_junk_table]()(namedobj, int)
 def_namedobj $drop;
 def_int $random = 0;
-$random = random(59);
+
+$random = random(31);
 
 if ($random < 1) {
-    $random = random(4);
-
-    if ($random < 1) {
-        $drop = khazard_helmet;
-    } else if ($random < 2) {
-        $drop = khazard_platemail;
-    } else if ($random < 3) {
-        $drop = khazard_cellkeys;
-    } else if ($random < 4) {
-        $drop = khali_brew;
-    }
-} else if ($random < 2) {
-    $random = random(3);
-
-    if ($random < 1) {
-        $drop = lit_black_candle;
-    } else if ($random < 2) {
-        $drop = excalibur;
-    } else if ($random < 3) {
-        $drop = unlit_black_candle;
-    }
-} else if ($random < 3) {
-    $random = random(4);
+    $random = random(12);
 
     if ($random < 1) {
         $drop = witches_diary;
@@ -1488,11 +599,25 @@ if ($random < 1) {
         $drop = magnet;
     } else if ($random < 4) {
         $drop = witches_shedkey;
+    } else if ($random < 5) {
+        $drop = childs_blanket;
+    } else if ($random < 6) {
+        $drop = lit_black_candle;
+    } else if ($random < 7) {
+        $drop = excalibur;
+    } else if ($random < 8) {
+        $drop = unlit_black_candle;
+    } else if ($random < 9) {
+        $drop = khazard_helmet;
+    } else if ($random < 10) {
+        $drop = khazard_platemail;
+    } else if ($random < 11) {
+        $drop = khazard_cellkeys;
+    } else if ($random < 12) {
+        $drop = khali_brew;
     }
-} else if ($random < 4) {
-    $drop = barcrawl_card;
-} else if ($random < 5) {
-    $random = random(12);
+} else if ($random < 2) {
+    $random = random(19);
 
     if ($random < 1) {
         $drop = ethenea;
@@ -1518,36 +643,22 @@ if ($random < 1) {
         $drop = pigeoncage;
     } else if ($random < 12) {
         $drop = doctor_gown;
-    }
-} else if ($random < 6) {
-    $random = random(2);
-
-    if ($random < 1) {
-        $drop = the_shield_of_arrav;
-    } else if ($random < 2) {
-        $drop = phoenixkey1;
-    }
-} else if ($random < 7) {
-    $random = random(7);
-
-    if ($random < 1) {
+    } else if ($random < 13) {
         $drop = empty_ogre_bellows;
-    } else if ($random < 2) {
+    } else if ($random < 14) {
         $drop = filled_ogre_bellow3;
-    } else if ($random < 3) {
+    } else if ($random < 15) {
         $drop = filled_ogre_bellow2;
-    } else if ($random < 4) {
+    } else if ($random < 16) {
         $drop = filled_ogre_bellow1;
-    } else if ($random < 5) {
+    } else if ($random < 17) {
         $drop = bloated_toad;
-    } else if ($random < 6) {
+    } else if ($random < 18) {
         $drop = cooked_s_chompy;
-    } else if ($random < 7) {
+    } else if ($random < 19) {
         $drop = ogre_bow;
     }
-} else if ($random < 8) {
-    $drop = rat_poison;
-} else if ($random < 9) {
+} else if ($random < 3) {
     $random = random(12);
 
     if ($random < 1) {
@@ -1556,12 +667,6 @@ if ($random < 1) {
         $drop = perfect_ruby_ring;
     } else if ($random < 3) {
         $drop = perfect_ruby_necklace;
-    } else if ($random < 4) {
-        $drop = gauntlets_of_cooking;
-    } else if ($random < 5) {
-        $drop = gauntlets_of_goldsmithing;
-    } else if ($random < 6) {
-        $drop = gauntlets_of_chaos;
     } else if ($random < 7) {
         $drop = steel_gauntlets;
     } else if ($random < 8) {
@@ -1575,7 +680,7 @@ if ($random < 1) {
     } else if ($random < 12) {
         $drop = perfect_gold_bar;
     }
-} else if ($random < 10) {
+} else if ($random < 4) {
     $random = random(9);
 
     if ($random < 1) {
@@ -1597,20 +702,8 @@ if ($random < 1) {
     } else if ($random < 9) {
         $drop = death_entrancecert;
     }
-} else if ($random < 11) {
-    $random = random(4);
-
-    if ($random < 1) {
-        $drop = silverlight_key_1;
-    } else if ($random < 2) {
-        $drop = silverlight_key_2;
-    } else if ($random < 3) {
-        $drop = silverlight_key_3;
-    } else if ($random < 4) {
-        $drop = silverlight;
-    }
-} else if ($random < 12) {
-    $random = random(16);
+} else if ($random < 5) {
+    $random = random(14);
 
     if ($random < 1) {
         $drop = metal_key;
@@ -1633,19 +726,15 @@ if ($random < 1) {
     } else if ($random < 10) {
         $drop = thshantaydisc;
     } else if ($random < 11) {
-        $drop = thprotodart;
+        $drop = thpunishrock;
     } else if ($random < 12) {
         $drop = thcaptplans;
     } else if ($random < 13) {
         $drop = tentipineapple;
     } else if ($random < 14) {
         $drop = thbedobinkey;
-    } else if ($random < 15) {
-        $drop = thprotodarttip;
-    } else if ($random < 16) {
-        $drop = thpunishrock;
     }
-} else if ($random < 13) {
+} else if ($random < 6) {
     $random = random(11);
 
     if ($random < 1) {
@@ -1671,20 +760,8 @@ if ($random < 1) {
     } else if ($random < 11) {
         $drop = greenkey;
     }
-} else if ($random < 14) {
-    $random = random(4);
-
-    if ($random < 1) {
-        $drop = enchanted_beef;
-    } else if ($random < 2) {
-        $drop = enchanted_rat_meat;
-    } else if ($random < 3) {
-        $drop = enchanted_bear_meat;
-    } else if ($random < 4) {
-        $drop = enchanted_chicken;
-    }
-} else if ($random < 15) {
-    $random = random(7);
+} else if ($random < 7) {
+    $random = random(13);
 
     if ($random < 1) {
         $drop = druid_pouch_empty;
@@ -1700,11 +777,21 @@ if ($random < 1) {
         $drop = bloom_spell;
     } else if ($random < 7) {
         $drop = used_bloom_spell;
+    } else if ($random < 8) {
+        $drop = elemental_workshop_shield_book;
+    } else if ($random < 9) {
+        $drop = elemental_workshop_key;
+    } else if ($random < 10) {
+        $drop = elemental_workshop_lava_bowl;
+    } else if ($random < 11) {
+        $drop = elemental_workshop_lava_bowl_full;
+    } else if ($random < 12) {
+        $drop = elemental_workshop_ore;
+    } else if ($random < 13) {
+        $drop = elemental_workshop_bar;
     }
-} else if ($random < 16) {
-    $drop = childs_blanket;
-} else if ($random < 17) {
-    $random = random(10);
+} else if ($random < 8) {
+    $random = random(20);
 
     if ($random < 1) {
         $drop = eadgar_goutweed_herb;
@@ -1726,25 +813,29 @@ if ($random < 1) {
         $drop = eadgar_troll_storeroom_key;
     } else if ($random < 10) {
         $drop = eadgar_alco_chunks;
+    } else if ($random < 11) {
+        $drop = snake_weed;
+    } else if ($random < 12) {
+        $drop = ardrigal;
+    } else if ($random < 13) {
+        $drop = sito_foil;
+    } else if ($random < 14) {
+        $drop = volencia_moss;
+    } else if ($random < 15) {
+        $drop = rogues_purse;
+    } else if ($random < 16) {
+        $drop = unidentified_snake_weed;
+    } else if ($random < 17) {
+        $drop = unidentified_ardrigal;
+    } else if ($random < 18) {
+        $drop = unidentified_sito_foil;
+    } else if ($random < 19) {
+        $drop = unidentified_volencia_moss;
+    } else if ($random < 20) {
+        $drop = unidentified_rogues_purse;
     }
-} else if ($random < 18) {
-    $random = random(6);
-
-    if ($random < 1) {
-        $drop = elemental_workshop_shield_book;
-    } else if ($random < 2) {
-        $drop = elemental_workshop_key;
-    } else if ($random < 3) {
-        $drop = elemental_workshop_lava_bowl;
-    } else if ($random < 4) {
-        $drop = elemental_workshop_lava_bowl_full;
-    } else if ($random < 5) {
-        $drop = elemental_workshop_ore;
-    } else if ($random < 6) {
-        $drop = elemental_workshop_bar;
-    }
-} else if ($random < 19) {
-    $random = random(9);
+} else if ($random < 9) {
+    $random = random(12);
 
     if ($random < 1) {
         $drop = warrant;
@@ -1764,39 +855,15 @@ if ($random < 1) {
         $drop = elena_picture;
     } else if ($random < 9) {
         $drop = chocolaty_milk;
+    } else if ($random < 10) {
+        $drop = tribal_totem;
+    } else if ($random < 11) {
+        $drop = tribal_totem_label;
+    } else if ($random < 12) {
+        $drop = ardougne_book;
     }
-} else if ($random < 20) {
-    $random = random(4);
-
-    if ($random < 1) {
-        $drop = red_vine_worm;
-    } else if ($random < 2) {
-        $drop = hemenster_fishing_trophy;
-    } else if ($random < 3) {
-        $drop = fishing_competition_pass;
-    } else if ($random < 4) {
-        $drop = raw_giant_carp;
-    }
-} else if ($random < 21) {
-    $random = random(2);
-
-    if ($random < 1) {
-        $drop = seasoned_sardine;
-    } else if ($random < 2) {
-        $drop = gertrudekittens;
-    }
-} else if ($random < 22) {
-    $random = random(3);
-
-    if ($random < 1) {
-        $drop = goblin_armour_orange;
-    } else if ($random < 2) {
-        $drop = goblin_armour_darkblue;
-    } else if ($random < 3) {
-        $drop = goblin_armour;
-    }
-} else if ($random < 23) {
-    $random = random(4);
+} else if ($random < 10) {
+    $random = random(11);
 
     if ($random < 1) {
         $drop = holy_table_napkin;
@@ -1806,8 +873,58 @@ if ($random < 1) {
         $drop = grail_bell;
     } else if ($random < 4) {
         $drop = magic_golden_feather;
+    } else if ($random < 5) {
+        $drop = dramen_branch;
+    } else if ($random < 6) {
+        $drop = dramen_staff;
+    } else if ($random < 7) {
+        $drop = red_vine_worm;
+    } else if ($random < 8) {
+        $drop = hemenster_fishing_trophy;
+    } else if ($random < 9) {
+        $drop = fishing_competition_pass;
+    } else if ($random < 10) {
+        $drop = raw_giant_carp;
+    } else if ($random < 11) {
+        $drop = seasoned_sardine;
     }
-} else if ($random < 24) {
+} else if ($random < 11) {
+    $random = random(16);
+
+    if ($random < 1) {
+        $drop = silverlight_key_1;
+    } else if ($random < 2) {
+        $drop = silverlight_key_2;
+    } else if ($random < 3) {
+        $drop = silverlight_key_3;
+    } else if ($random < 4) {
+        $drop = silverlight;
+    } else if ($random < 5) {
+        $drop = the_shield_of_arrav;
+    } else if ($random < 6) {
+        $drop = phoenixkey1;
+    } else if ($random < 7) {
+        $drop = rat_poison;
+    } else if ($random < 8) {
+        $drop = stake;
+    } else if ($random < 9) {
+        $drop = pressure_gauge;
+    } else if ($random < 10) {
+        $drop = poisoned_fish_food;
+    } else if ($random < 11) {
+        $drop = closet_key;
+    } else if ($random < 12) {
+        $drop = rubber_tube;
+    } else if ($random < 13) {
+        $drop = oil_can;
+    } else if ($random < 14) {
+        $drop = knights_portrait;
+    } else if ($random < 15) {
+        $drop = faladian_sword;
+    } else if ($random < 16) {
+        $drop = blurite_ore;
+    }
+} else if ($random < 12) {
     $random = random(12);
 
     if ($random < 1) {
@@ -1835,33 +952,53 @@ if ($random < 1) {
     } else if ($random < 12) {
         $drop = grandtree_invasionplans;
     }
-} else if ($random < 25) {
-    $random = random(5);
+} else if ($random < 13) {
+    $random = random(9);
 
     if ($random < 1) {
-        $drop = pressure_gauge;
+        $drop = cattleprod;
     } else if ($random < 2) {
-        $drop = poisoned_fish_food;
+        $drop = poisoned_feed;
     } else if ($random < 3) {
-        $drop = closet_key;
+        $drop = sheepbonesa;
     } else if ($random < 4) {
-        $drop = rubber_tube;
+        $drop = sheepbonesb;
     } else if ($random < 5) {
-        $drop = oil_can;
+        $drop = sheepbonesc;
+    } else if ($random < 6) {
+        $drop = sheepbonesd;
+    } else if ($random < 7) {
+        $drop = plague_jacket;
+    } else if ($random < 8) {
+        $drop = plague_trousers;
+    } else if ($random < 9) {
+        $drop = barcrawl_card;
     }
-} else if ($random < 26) {
-    $random = random(4);
+} else if ($random < 14) {
+    $random = random(10);
 
     if ($random < 1) {
-        $drop = hazeel_scroll;
+        $drop = ice_arrow;
     } else if ($random < 2) {
-        $drop = carnilleanchestkey;
+        $drop = ikov_lever;
     } else if ($random < 3) {
-        $drop = carnillean_armour;
+        $drop = ikov_shinykey;
     } else if ($random < 4) {
+        $drop = ikov_pendantoflucien;
+    } else if ($random < 5) {
+        $drop = ikov_pendantofarmardyl;
+    } else if ($random < 6) {
+        $drop = ikov_bootsoflightness;
+    } else if ($random < 7) {
+        $drop = hazeel_scroll;
+    } else if ($random < 8) {
+        $drop = carnilleanchestkey;
+    } else if ($random < 9) {
+        $drop = carnillean_armour;
+    } else if ($random < 10) {
         $drop = mark_of_hazeel;
     }
-} else if ($random < 27) {
+} else if ($random < 15) {
     $random = random(9);
 
     if ($random < 1) {
@@ -1883,9 +1020,7 @@ if ($random < 1) {
     } else if ($random < 9) {
         $drop = raw_lava_eel;
     }
-} else if ($random < 28) {
-    $drop = rats_tail;
-} else if ($random < 29) {
+} else if ($random < 16) {
     $random = random(10);
 
     if ($random < 1) {
@@ -1909,33 +1044,37 @@ if ($random < 1) {
     } else if ($random < 10) {
         $drop = horror_key;
     }
-} else if ($random < 30) {
-    $random = random(3);
+} else if ($random < 17) {
+    $random = random(13);
 
     if ($random < 1) {
-        $drop = karamja_rum;
+        $drop = keyprint;
     } else if ($random < 2) {
-        $drop = chest_key;
+        $drop = plainwig;
     } else if ($random < 3) {
-        $drop = piratemessage;
-    }
-} else if ($random < 31) {
-    $random = random(6);
-
-    if ($random < 1) {
-        $drop = ice_arrow;
-    } else if ($random < 2) {
-        $drop = ikov_lever;
-    } else if ($random < 3) {
-        $drop = ikov_shinykey;
+        $drop = blondwig;
     } else if ($random < 4) {
-        $drop = ikov_pendantoflucien;
+        $drop = skinpaste;
     } else if ($random < 5) {
-        $drop = ikov_pendantofarmardyl;
+        $drop = princeskey;
     } else if ($random < 6) {
-        $drop = ikov_bootsoflightness;
+        $drop = research_package;
+    } else if ($random < 7) {
+        $drop = research_notes;
+    } else if ($random < 8) {
+        $drop = karamja_rum;
+    } else if ($random < 9) {
+        $drop = chest_key;
+    } else if ($random < 10) {
+        $drop = piratemessage;
+    } else if ($random < 11) {
+        $drop = amulet_of_ghostspeak;
+    } else if ($random < 12) {
+        $drop = julietmessage;
+    } else if ($random < 13) {
+        $drop = cadava;
     }
-} else if ($random < 32) {
+} else if ($random < 18) {
     $random = random(43);
 
     if ($random < 1) {
@@ -2025,29 +1164,39 @@ if ($random < 1) {
     } else if ($random < 43) {
         $drop = digsitebook;
     }
-} else if ($random < 33) {
-    $random = random(4);
+} else if ($random < 19) {
+    $random = random(9);
 
     if ($random < 1) {
-        $drop = book_of_astrology;
+        $drop = mcannontoolkit;
     } else if ($random < 2) {
-        $drop = keep_key;
+        $drop = nulodions_notes;
     } else if ($random < 3) {
-        $drop = lens_mould;
+        $drop = ammo_mould;
     } else if ($random < 4) {
+        $drop = mcannonbook;
+    } else if ($random < 5) {
+        $drop = mcannonrailing1_obj;
+    } else if ($random < 6) {
+        $drop = book_of_astrology;
+    } else if ($random < 7) {
+        $drop = keep_key;
+    } else if ($random < 8) {
+        $drop = lens_mould;
+    } else if ($random < 9) {
         $drop = lens;
     }
-} else if ($random < 34) {
-    $random = random(25);
+} else if ($random < 20) {
+    $random = random(22);
 
     if ($random < 1) {
         $drop = ogrerelic;
     } else if ($random < 2) {
-        $drop = relicpart1;
+        $drop = nightshade;
     } else if ($random < 3) {
-        $drop = relicpart2;
+        $drop = shaman_robe;
     } else if ($random < 4) {
-        $drop = relicpart3;
+        $drop = watchtowerspell;
     } else if ($random < 5) {
         $drop = skavidmap;
     } else if ($random < 6) {
@@ -2084,38 +1233,8 @@ if ($random < 1) {
         $drop = ogre_potion;
     } else if ($random < 22) {
         $drop = magic_ogre_potion;
-    } else if ($random < 23) {
-        $drop = watchtowerspell;
-    } else if ($random < 24) {
-        $drop = shaman_robe;
-    } else if ($random < 25) {
-        $drop = nightshade;
     }
-} else if ($random < 35) {
-    $random = random(10);
-
-    if ($random < 1) {
-        $drop = snake_weed;
-    } else if ($random < 2) {
-        $drop = ardrigal;
-    } else if ($random < 3) {
-        $drop = sito_foil;
-    } else if ($random < 4) {
-        $drop = volencia_moss;
-    } else if ($random < 5) {
-        $drop = rogues_purse;
-    } else if ($random < 6) {
-        $drop = unidentified_snake_weed;
-    } else if ($random < 7) {
-        $drop = unidentified_ardrigal;
-    } else if ($random < 8) {
-        $drop = unidentified_sito_foil;
-    } else if ($random < 9) {
-        $drop = unidentified_volencia_moss;
-    } else if ($random < 10) {
-        $drop = unidentified_rogues_purse;
-    }
-} else if ($random < 36) {
+} else if ($random < 21) {
     $random = random(32);
 
     if ($random < 1) {
@@ -2183,23 +1302,7 @@ if ($random < 1) {
     } else if ($random < 32) {
         $drop = thtotempolegift;
     }
-} else if ($random < 37) {
-    $random = random(5);
-
-    if ($random < 1) {
-        $drop = mcannontoolkit;
-    } else if ($random < 2) {
-        $drop = nulodions_notes;
-    } else if ($random < 3) {
-        $drop = ammo_mould;
-    } else if ($random < 4) {
-        $drop = mcannonbook;
-    } else if ($random < 5) {
-        $drop = mcannonrailing1_obj;
-    }
-} else if ($random < 38) {
-    $drop = serum_book;
-} else if ($random < 39) {
+} else if ($random < 22) {
     $random = random(22);
 
     if ($random < 1) {
@@ -2247,9 +1350,7 @@ if ($random < 1) {
     } else if ($random < 22) {
         $drop = murderfingerprint1;
     }
-} else if ($random < 40) {
-    $drop = amulet_of_ghostspeak;
-} else if ($random < 41) {
+} else if ($random < 23) {
     $random = random(11);
 
     if ($random < 1) {
@@ -2275,21 +1376,7 @@ if ($random < 1) {
     } else if ($random < 11) {
         $drop = bucket_blessedwater;
     }
-} else if ($random < 42) {
-    $random = random(5);
-
-    if ($random < 1) {
-        $drop = keyprint;
-    } else if ($random < 2) {
-        $drop = plainwig;
-    } else if ($random < 3) {
-        $drop = blondwig;
-    } else if ($random < 4) {
-        $drop = skinpaste;
-    } else if ($random < 5) {
-        $drop = princeskey;
-    }
-} else if ($random < 43) {
+} else if ($random < 24) {
     $random = random(16);
 
     if ($random < 1) {
@@ -2325,84 +1412,8 @@ if ($random < 1) {
     } else if ($random < 16) {
         $drop = regicide_alchemy;
     }
-} else if ($random < 44) {
-    $random = random(2);
-
-    if ($random < 1) {
-        $drop = julietmessage;
-    } else if ($random < 2) {
-        $drop = cadava;
-    }
-} else if ($random < 45) {
-    $random = random(2);
-
-    if ($random < 1) {
-        $drop = research_package;
-    } else if ($random < 2) {
-        $drop = research_notes;
-    }
-} else if ($random < 46) {
-    $random = random(8);
-
-    if ($random < 1) {
-        $drop = scorpioncageempty;
-    } else if ($random < 2) {
-        $drop = scorpioncagea;
-    } else if ($random < 3) {
-        $drop = scorpioncageab;
-    } else if ($random < 4) {
-        $drop = scorpioncageac;
-    } else if ($random < 5) {
-        $drop = scorpioncageb;
-    } else if ($random < 6) {
-        $drop = scorpioncagebc;
-    } else if ($random < 7) {
-        $drop = scorpioncagec;
-    } else if ($random < 8) {
-        $drop = scorpioncagefull;
-    }
-} else if ($random < 47) {
-    $random = random(3);
-
-    if ($random < 1) {
-        $drop = damp_sticks;
-    } else if ($random < 2) {
-        $drop = dry_sticks;
-    } else if ($random < 3) {
-        $drop = broken_glass;
-    }
-} else if ($random < 48) {
-    $random = random(8);
-
-    if ($random < 1) {
-        $drop = cattleprod;
-    } else if ($random < 2) {
-        $drop = poisoned_feed;
-    } else if ($random < 3) {
-        $drop = sheepbonesa;
-    } else if ($random < 4) {
-        $drop = sheepbonesb;
-    } else if ($random < 5) {
-        $drop = sheepbonesc;
-    } else if ($random < 6) {
-        $drop = sheepbonesd;
-    } else if ($random < 7) {
-        $drop = plague_jacket;
-    } else if ($random < 8) {
-        $drop = plague_trousers;
-    }
-} else if ($random < 49) {
-    $random = random(3);
-
-    if ($random < 1) {
-        $drop = knights_portrait;
-    } else if ($random < 2) {
-        $drop = faladian_sword;
-    } else if ($random < 3) {
-        $drop = blurite_ore;
-    }
-} else if ($random < 50) {
-    $random = random(23);
+} else if ($random < 25) {
+    $random = random(22);
 
     if ($random < 1) {
         $drop = tbwt_poorly_cooked_karambwan;
@@ -2448,40 +1459,30 @@ if ($random < 1) {
         $drop = tbwt_jogre_bones_marinated_in_karambwanji;
     } else if ($random < 22) {
         $drop = tbwt_bronze_spear_kp;
-    } else if ($random < 23) {
-        $drop = tbwt_raw_karambwanji;
     }
-} else if ($random < 51) {
-    $random = random(3);
+} else if ($random < 26) {
+    $random = random(9);
 
     if ($random < 1) {
-        $drop = tribal_totem;
+        $drop = baxtorian_book_waterfall_quest;
     } else if ($random < 2) {
-        $drop = tribal_totem_label;
+        $drop = golrie_key_waterfall_quest;
     } else if ($random < 3) {
-        $drop = ardougne_book;
-    }
-} else if ($random < 52) {
-    $random = random(2);
-
-    if ($random < 1) {
+        $drop = glarials_pebble_waterfall_quest;
+    } else if ($random < 4) {
+        $drop = glarials_amulet_waterfall_quest;
+    } else if ($random < 5) {
+        $drop = glarials_urn_full_waterfall_quest;
+    } else if ($random < 6) {
+        $drop = glarials_urn_empty_waterfall_quest;
+    } else if ($random < 7) {
+        $drop = baxtorian_key_waterfall_quest;
+    } else if ($random < 8) {
         $drop = orb_of_protection;
-    } else if ($random < 2) {
+    } else if ($random < 9) {
         $drop = gnome_amulet;
     }
-} else if ($random < 53) {
-    $random = random(4);
-
-    if ($random < 1) {
-        $drop = troll_key_prison;
-    } else if ($random < 2) {
-        $drop = troll_key_godric;
-    } else if ($random < 3) {
-        $drop = troll_key_eadgar;
-    } else if ($random < 4) {
-        $drop = law_talisman;
-    }
-} else if ($random < 54) {
+} else if ($random < 27) {
     $random = random(26);
 
     if ($random < 1) {
@@ -2537,10 +1538,8 @@ if ($random < 1) {
     } else if ($random < 26) {
         $drop = unlitarrow;
     }
-} else if ($random < 55) {
-    $drop = stake;
-} else if ($random < 56) {
-    $random = random(58);
+} else if ($random < 28) {
+    $random = random(56);
 
     if ($random < 1) {
         $drop = viking_unstrung_lyre;
@@ -2549,7 +1548,7 @@ if ($random < 1) {
     } else if ($random < 3) {
         $drop = viking_enchanted_strung_lyre;
     } else if ($random < 4) {
-        $drop = magic_strung_lyre;
+        $drop = viking_red_splat;
     } else if ($random < 5) {
         $drop = viking_musical_tree_branch;
     } else if ($random < 6) {
@@ -2649,43 +1648,41 @@ if ($random < 1) {
     } else if ($random < 53) {
         $drop = viking_uncoloured_wooden_coin;
     } else if ($random < 54) {
-        $drop = viking_key;
+        $drop = viking_sword;
     } else if ($random < 55) {
-        $drop = viking_red_splat;
+        $drop = viking_shield;
     } else if ($random < 56) {
         $drop = viking_helmet;
-    } else if ($random < 57) {
-        $drop = viking_sword;
-    } else if ($random < 58) {
-        $drop = viking_shield;
     }
-} else if ($random < 57) {
-    $random = random(7);
+} else if ($random < 29) {
+    $random = random(12);
 
     if ($random < 1) {
-        $drop = baxtorian_book_waterfall_quest;
+        $drop = trollromance_rare_flower;
     } else if ($random < 2) {
-        $drop = golrie_key_waterfall_quest;
+        $drop = trollromance_wax;
     } else if ($random < 3) {
-        $drop = glarials_pebble_waterfall_quest;
+        $drop = damp_tinderbox;
     } else if ($random < 4) {
-        $drop = glarials_amulet_waterfall_quest;
+        $drop = glowing_fungus;
     } else if ($random < 5) {
-        $drop = glarials_urn_full_waterfall_quest;
+        $drop = hauntedmine_lift_key;
     } else if ($random < 6) {
-        $drop = glarials_urn_empty_waterfall_quest;
+        $drop = hauntedmine_reward_key;
     } else if ($random < 7) {
-        $drop = baxtorian_key_waterfall_quest;
+        $drop = misc_treaty;
+    } else if ($random < 8) {
+        $drop = misc_giant_pen;
+    } else if ($random < 9) {
+        $drop = misc_giant_nib;
+    } else if ($random < 10) {
+        $drop = misc_awful_anthem;
+    } else if ($random < 11) {
+        $drop = misc_good_anthem;
+    } else if ($random < 12) {
+        $drop = misc_ghrimbook;
     }
-} else if ($random < 58) {
-    $random = random(2);
-
-    if ($random < 1) {
-        $drop = dramen_branch;
-    } else if ($random < 2) {
-        $drop = dramen_staff;
-    }
-} else if ($random < 59) {
+} else if ($random < 30) {
     $random = random(16);
 
     if ($random < 1) {
@@ -2721,10 +1718,942 @@ if ($random < 1) {
     } else if ($random < 16) {
         $drop = mosol_wampum_belt;
     }
-}
+} else if ($random < 31) {
+    $random = random(13);
 
+    if ($random < 1) {
+        $drop = mm_monkey_nuts;
+    } else if ($random < 2) {
+        $drop = mm_reinitialisation_hint;
+    } else if ($random < 3) {
+        $drop = mm_ancient_monkey_skull;
+    } else if ($random < 4) {
+        $drop = mm_banana_stew;
+    } else if ($random < 5) {
+        $drop = mm_enchanted_gold_bar;
+    } else if ($random < 6) {
+        $drop = mm_eye_of_gnome;
+    } else if ($random < 7) {
+        $drop = mm_gnome_royal_seal;
+    } else if ($random < 8) {
+        $drop = mm_monkey_amulet_mould;
+    } else if ($random < 9) {
+        $drop = mm_monkey_bar;
+    } else if ($random < 10) {
+        $drop = mm_monkey_dentures;
+    } else if ($random < 11) {
+        $drop = mm_sigil;
+    } else if ($random < 12) {
+        $drop = mm_monkey_talisman;
+    } else if ($random < 13) {
+        $drop = mm_narnode_orders;
+    }
+}
 if ($drop = ice_arrow) {
     obj_add(npc_coord, $drop, 5, ^lootdrop_duration);
 } else {
     obj_add(npc_coord, $drop, 1, ^lootdrop_duration);
 }
+
+
+// higher level/wilderness monster drop table
+[proc,strong_boi_roll]()(namedobj, int)
+def_int $random = 0;
+$random = random(100);
+
+if ($random < 6) {
+    $random = random(10);
+
+    if ($random < 9) {
+        obj_add(npc_coord, mcannonball, calc(15 + random(14)), 600);
+    } else {
+        obj_add(npc_coord, mcannonball, calc(30 + random(29)), 600);
+    }
+} else if ($random < 25) {
+    $random = random(10);
+
+    if ($random < 7) {
+        obj_add(npc_coord, agilityarena_ticket, calc(2 + random(3)), 600);
+    } else {
+        obj_add(npc_coord, agilityarena_ticket, calc(6 + random(9)), 600);
+    }
+} else if ($random < 36) {
+    $random = random(10);
+
+    if ($random < 9) {
+        obj_add(npc_coord, archery_ticket, calc(25 + random(50)), 600);
+    } else {
+        obj_add(npc_coord, archery_ticket, calc(75 + random(75)), 600);
+    }
+} else if ($random < 41) {
+    obj_add(npc_coord, macro_genilamp, 1, 600);
+} else if ($random < 43) {
+    $random = random(35);
+
+    if ($random < 5) {
+        obj_add(npc_coord, growncatobject, 1, ^lootdrop_duration);
+    } else if ($random < 10) {
+        obj_add(npc_coord, growncatobject_light, 1, ^lootdrop_duration);
+    } else if ($random < 15) {
+        obj_add(npc_coord, growncatobject_bluegrey, 1, ^lootdrop_duration);
+    } else if ($random < 20) {
+        obj_add(npc_coord, growncatobject_brown, 1, ^lootdrop_duration);
+    } else if ($random < 30) {
+        obj_add(npc_coord, growncatobject_black, 1, ^lootdrop_duration);
+    } else if ($random < 35) {
+        obj_add(npc_coord, growncatobject_browngrey, 1, ^lootdrop_duration);
+    }
+} else if ($random < 45) {
+    ~roll_food;
+} else if ($random < 49) {
+    obj_add(npc_coord, ~randomherb, ^lootdrop_duration);
+} else if ($random < 66) {
+    ~useful_quest_items;
+} else if ($random < 68) {
+    ~chompy_hat_get;
+} else if ($random < 69) {
+    ~unobtain_roll;
+} else {
+    ~lucky_draw;
+}
+
+
+// Check under your seats everyone! You (might) get a chompy bird hunting hat! You (might) get a chompy bird hunting hat! You get (might) a chompy bird hunting hat!
+[proc,chompy_hat_get]()(namedobj, int)
+def_obj $obj1 = inv_getobj(worn, ^wearpos_hat);
+def_int $cbhat18_total = ~chompy_hat_total;
+
+if ( $cbhat18_total > 0 ){
+    def_int $random = 0;
+    def_int $prestige = 0;
+
+    if ( $cbhat18_total = 1 ){
+        $random = random(3);
+    } else if ( $cbhat18_total = 2 ){
+        $random = random(7);
+        $prestige = 18;
+        if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) >= $prestige ){
+            ~superrare_getitem;
+        } else if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc($prestige - 1) ){
+            mes("Guthix restores balance by giving you another display tea.");
+            return(~give_display_tea);   
+        } else {
+            mes("You need to collect more tea to complete chompy hat prestige mode.");
+        }
+    } else if ( $cbhat18_total = 3 ){
+        $random = random(10);
+        $prestige = 36;
+
+        if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) >= $prestige ){
+            ~superrare_getitem;
+            ~superrare_getitem;
+        } else if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc($prestige - 1) ){
+            mes("Guthix restores balance by giving you another display tea.");
+            return(~give_display_tea);   
+        } else {
+            mes("You need to collect more tea to complete chompy hat prestige mode.");
+        }
+    } else if ( $cbhat18_total = 4 ){
+        $random = random(12);
+        $prestige = 54;
+        if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) >= $prestige ){
+            ~superrare_getitem;
+            ~superrare_getitem;
+        } else if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc($prestige - 1) ){
+            mes("Guthix restores balance by giving you another display tea.");
+            return(~give_display_tea);   
+        } else {
+            mes("You need to collect more tea to complete chompy hat prestige mode.");
+        }
+    } else if ( $cbhat18_total = 5 ){
+        $random = calc(random(40) / 3);
+        $prestige = 72;
+        if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) >= $prestige ){
+            ~superrare_getitem;
+            ~superrare_getitem;
+        } else if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc($prestige - 1) ){
+            mes("Guthix restores balance by giving you another display tea.");
+            return(~give_display_tea);   
+        } else {
+            mes("You need to collect more tea to complete chompy hat prestige mode.");
+        }
+    } else if ( $cbhat18_total = 6 ){
+        $random = calc(random(128) / 9);
+        $prestige = 90;
+        if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) >= $prestige ){
+            ~superrare_getitem;
+            ~superrare_getitem;
+        } else if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc($prestige - 1) ){
+            mes("Guthix restores balance by giving you another display tea.");
+            return(~give_display_tea);    
+        } else {
+            mes("You need to collect more tea to complete chompy hat prestige mode.");
+        }
+    } else if ( $cbhat18_total = 7 ){
+        $random = calc(random(400) / 27);
+        $prestige = 108;
+        if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) >= $prestige ){
+            ~superrare_getitem;
+            ~superrare_getitem;
+        } else if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc($prestige - 1) ){
+            mes("Guthix restores balance by giving you another display tea.");
+            return(~give_display_tea);   
+        } else {
+            mes("You need to collect more tea to complete chompy hat prestige mode.");
+        }
+    } else if ( $cbhat18_total = 8 ){
+        $random = calc(random(1232) / 81);
+        $prestige = 126;
+        if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) >= $prestige ){
+            ~superrare_getitem;
+            ~superrare_getitem;
+        } else if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc($prestige - 1) ){
+            mes("Guthix restores balance by giving you another display tea.");
+            return(~give_display_tea);   
+        } else {
+            mes("You need to collect more tea to complete chompy hat prestige mode.");
+        }
+    } else if ( $cbhat18_total = 9 ){
+        $random = calc(random(3760) / 243);
+        $prestige = 144;
+        if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) >= $prestige ){
+            ~superrare_getitem;
+            ~superrare_getitem;
+        } else if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc($prestige - 1) ){
+            mes("Guthix restores balance by giving you another display tea.");
+            return(~give_display_tea);   
+        } else {
+            mes("You need to collect more tea to complete chompy hat prestige mode.");
+        }
+    } else if ( $cbhat18_total = 10 ){
+        $random = calc(random(11408) / 729);
+        $prestige = 162;
+        if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) >= $prestige ){
+            ~superrare_getitem;
+            ~superrare_getitem;
+            ~superrare_getitem;
+        } else if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc($prestige - 1) ){
+            mes("Guthix restores balance by giving you another display tea.");
+            return(~give_display_tea);   
+        } else {
+            mes("You need to collect more tea to complete chompy hat prestige mode.");
+        }
+    } else if ( $cbhat18_total >= 11 ){
+        $random = random(50);
+        $prestige = 180;
+        if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) >= $prestige ){
+            ~superrare_getitem;
+            ~superrare_getitem;
+            ~superrare_getitem;
+        } else if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc($prestige - 1) ){
+            mes("Guthix restores balance by giving you another display tea.");
+            return(~give_display_tea);   
+        } else {
+            mes("You need to collect more tea to complete chompy hat prestige mode.");
+        }
+        return(~superrare_getitem);
+    }
+    if ($random < 1) {
+        mes("You get a chompy hat!");
+            if (    ( $obj1 = cbhat17 | calc( inv_total(inv, cbhat17) + inv_total(bank, cbhat17) ) > 0 ) & 
+                    ( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) >= calc(17 + $prestige) )    
+                    ) {
+                if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(17 + $prestige))){
+                    ~give_display_tea;
+                } else {
+                    mes("You already have enough tea.");
+                    obj_add(npc_coord, display_tea, 1, ^lootdrop_duration);
+                }
+                obj_add(npc_coord, cbhat18, 1, 600);
+                if($prestige = 0 ){
+                    session_log(^log_adventure, "Defeated a <npc_name> and received a Chompy Bird Hat!");
+                } else if($prestige = 18 ){
+                    session_log(^log_adventure, "Defeated a <npc_name> and received a second Chompy Bird Hat!");
+                } else if($prestige = 36 ){
+                    session_log(^log_adventure, "Defeated a <npc_name> and received a third Chompy Bird Hat!");
+                } else if($prestige = 54 ){
+                    session_log(^log_adventure, "Defeated a <npc_name> and received a fourth Chompy Bird Hat!");
+                } else if($prestige = 72 ){
+                    session_log(^log_adventure, "Defeated a <npc_name> and received a fifth Chompy Bird Hat!");
+                } else if($prestige = 90 ){
+                    session_log(^log_adventure, "Defeated a <npc_name> and received a sixth Chompy Bird Hat!");
+                }
+            } else if ( $obj1 = cbhat16 | calc( inv_total(inv, cbhat16) + inv_total(bank, cbhat16) ) > 0 ) {                  
+                if ( (calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) > calc(15 + $prestige)) ){
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(16 + $prestige))){
+                        ~give_display_tea;
+                    } else {
+                        mes("You already have enough tea.");
+                        obj_add(npc_coord, display_tea, 1, ^lootdrop_duration);
+                    }
+                    obj_add(npc_coord, cbhat17, 1, 600);
+                } else {
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(15 + $prestige))){
+                        mes("You have a sneaking suspicion you would have received another chompy hat.");
+                        ~give_display_tea;
+                    } else {
+                        mes("Oh no, you don't have enough tea! Drop any black Archer chompy hats you own.");
+                    }
+                }
+            } else if ( $obj1 = cbhat15 | calc( inv_total(inv, cbhat15) + inv_total(bank, cbhat15) ) > 0 ) {                  
+                if ( (calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) > calc(14 + $prestige)) ){
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(15 + $prestige))){
+                        ~give_display_tea;
+                    } else {
+                        mes("You already have enough tea.");
+                        obj_add(npc_coord, display_tea, 1, ^lootdrop_duration);
+                    }
+                    obj_add(npc_coord, cbhat16, 1, 600);
+                } else {
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(14 + $prestige))){
+                        mes("You have a sneaking suspicion you would have received another chompy hat.");
+                        ~give_display_tea;
+                    } else {
+                        mes("Oh no, you don't have enough tea! Drop any red Archer chompy hats you own.");
+                    }
+                }
+            } else if ( $obj1 = cbhat14 | calc( inv_total(inv, cbhat14) + inv_total(bank, cbhat14) ) > 0 ) {                  
+                if ( (calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) > calc(13 + $prestige)) ){
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(14 + $prestige))){
+                        ~give_display_tea;
+                    } else {
+                        mes("You already have enough tea.");
+                        obj_add(npc_coord, display_tea, 1, ^lootdrop_duration);
+                    }
+                    obj_add(npc_coord, cbhat15, 1, 600);
+                } else {
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(13 + $prestige))){
+                        mes("You have a sneaking suspicion you would have received another chompy hat.");
+                        ~give_display_tea;
+                    } else {
+                        mes("Oh no, you don't have enough tea! Drop any green Expert chompy hats you own.");
+                    }
+                }
+            } else if ( $obj1 = cbhat13 | calc( inv_total(inv, cbhat13) + inv_total(bank, cbhat13) ) > 0 ) {                  
+                if ( (calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) > calc(12 + $prestige)) ){
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(13 + $prestige))){
+                        ~give_display_tea;
+                    } else {
+                        mes("You already have enough tea.");
+                        obj_add(npc_coord, display_tea, 1, ^lootdrop_duration);
+                    }
+                    obj_add(npc_coord, cbhat14, 1, 600);
+                } else {
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(12 + $prestige))){
+                        mes("You have a sneaking suspicion you would have received another chompy hat.");
+                        ~give_display_tea;
+                    } else {
+                        mes("Oh no, you don't have enough tea! Drop any white Expert chompy hats you own.");
+                    }
+                }
+            } else if ( $obj1 = cbhat12 | calc( inv_total(inv, cbhat12) + inv_total(bank, cbhat12) ) > 0 ) {                  
+                if ( (calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) > calc(11 + $prestige)) ){
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(12 + $prestige))){
+                        ~give_display_tea;
+                    } else {
+                        mes("You already have enough tea.");
+                        obj_add(npc_coord, display_tea, 1, ^lootdrop_duration);
+                    }
+                    obj_add(npc_coord, cbhat13, 1, 600);
+                } else {
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(11 + $prestige))){
+                        mes("You have a sneaking suspicion you would have received another chompy hat.");
+                        ~give_display_tea;
+                    } else {
+                        mes("Oh no, you don't have enough tea! Drop any yellow Bowmaster chompy hats you own.");
+                    }
+                }
+            } else if ( $obj1 = cbhat11 | calc( inv_total(inv, cbhat11) + inv_total(bank, cbhat11) ) > 0 ) {                  
+                if ( (calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) > calc(10 + $prestige)) ){
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(11 + $prestige))){
+                        ~give_display_tea;
+                    } else {
+                        mes("You already have enough tea.");
+                        obj_add(npc_coord, display_tea, 1, ^lootdrop_duration);
+                    }
+                    obj_add(npc_coord, cbhat12, 1, 600);
+                } else {
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(10 + $prestige))){
+                        mes("You have a sneaking suspicion you would have received another chompy hat.");
+                        ~give_display_tea;
+                    } else {
+                        mes("Oh no, you don't have enough tea! Drop any blue Bowmaster chompy hats you own.");
+                    }
+                }
+            } else if ( $obj1 = cbhat10 | calc( inv_total(inv, cbhat10) + inv_total(bank, cbhat10) ) > 0 ) {                  
+                if ( (calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) > calc(9 + $prestige)) ){
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(10 + $prestige))){
+                        ~give_display_tea;
+                    } else {
+                        mes("You already have enough tea.");
+                        obj_add(npc_coord, display_tea, 1, ^lootdrop_duration);
+                    }
+                    obj_add(npc_coord, cbhat11, 1, 600);
+                } else {
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(9 + $prestige))){
+                        mes("You have a sneaking suspicion you would have received another chompy hat.");
+                        ~give_display_tea;
+                    } else {
+                        mes("Oh no, you don't have enough tea! Drop any black Forester chompy hats you own.");
+                    }
+                }
+            } else if ( $obj1 = cbhat9 | calc( inv_total(inv, cbhat9) + inv_total(bank, cbhat9) ) > 0 ) {                  
+                if ( (calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) > calc(8 + $prestige)) ){
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(9 + $prestige))){
+                        ~give_display_tea;
+                    } else {
+                        mes("You already have enough tea.");
+                        obj_add(npc_coord, display_tea, 1, ^lootdrop_duration);
+                    }
+                    obj_add(npc_coord, cbhat10, 1, 600);
+                } else {
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(8 + $prestige))){
+                        mes("You have a sneaking suspicion you would have received another chompy hat.");
+                        ~give_display_tea;
+                    } else {
+                        mes("Oh no, you don't have enough tea! Drop any red Forester chompy hats you own.");
+                    }
+                }
+            } else if ( $obj1 = cbhat8 | calc( inv_total(inv, cbhat8) + inv_total(bank, cbhat8) ) > 0 ) {                  
+                if ( (calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) > calc(7 + $prestige)) ){
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(8 + $prestige))){
+                        ~give_display_tea;
+                    } else {
+                        mes("You already have enough tea.");
+                        obj_add(npc_coord, display_tea, 1, ^lootdrop_duration);
+                    }
+                    obj_add(npc_coord, cbhat9, 1, 600);
+                } else {
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(7 + $prestige))){
+                        mes("You have a sneaking suspicion you would have received another chompy hat.");
+                        ~give_display_tea;
+                    } else {
+                        mes("Oh no, you don't have enough tea! Drop any green Woodsman chompy hats you own.");
+                    }
+                }
+            } else if ( $obj1 = cbhat7 | calc( inv_total(inv, cbhat7) + inv_total(bank, cbhat7) ) > 0 ) {                  
+                if ( (calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) > calc(6 + $prestige)) ){
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(7 + $prestige))){
+                        ~give_display_tea;
+                    } else {
+                        mes("You already have enough tea.");
+                        obj_add(npc_coord, display_tea, 1, ^lootdrop_duration);
+                    }
+                    obj_add(npc_coord, cbhat8, 1, 600);
+                } else {
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(6 + $prestige))){
+                        mes("You have a sneaking suspicion you would have received another chompy hat.");
+                        ~give_display_tea;
+                    } else {
+                        mes("Oh no, you don't have enough tea! Drop any white Woodsman chompy hats you own.");
+                    }
+                }
+            } else if ( $obj1 = cbhat6 | calc( inv_total(inv, cbhat6) + inv_total(bank, cbhat6) ) > 0 ) {                  
+                if ( (calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) > calc(5 + $prestige)) ){
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(6 + $prestige))){
+                        ~give_display_tea;
+                    } else {
+                        mes("You already have enough tea.");
+                        obj_add(npc_coord, display_tea, 1, ^lootdrop_duration);
+                    }
+                    obj_add(npc_coord, cbhat7, 1, 600);
+                } else {
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(5 + $prestige))){
+                        mes("You have a sneaking suspicion you would have received another chompy hat.");
+                        ~give_display_tea;
+                    } else {
+                        mes("Oh no, you don't have enough tea! Drop any yellow Marksman chompy hats you own.");
+                    }
+                }
+            } else if ( $obj1 = cbhat5 | calc( inv_total(inv, cbhat5) + inv_total(bank, cbhat5) ) > 0 ) {                  
+                if ( (calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) > calc(4 + $prestige)) ){
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(5 + $prestige))){
+                        ~give_display_tea;
+                    } else {
+                        mes("You already have enough tea.");
+                        obj_add(npc_coord, display_tea, 1, ^lootdrop_duration);
+                    }
+                    obj_add(npc_coord, cbhat6, 1, 600);
+                } else {
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(4 + $prestige))){
+                        mes("You have a sneaking suspicion you would have received another chompy hat.");
+                        ~give_display_tea;
+                    } else {
+                        mes("Oh no, you don't have enough tea! Drop any blue Marksman chompy hats you own.");
+                    }
+                }
+            } else if ( $obj1 = cbhat4 | calc( inv_total(inv, cbhat4) + inv_total(bank, cbhat4) ) > 0 ) {                  
+                if ( (calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) > calc(3 + $prestige)) ){
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(4 + $prestige))){
+                        ~give_display_tea;
+                    } else {
+                        mes("You already have enough tea.");
+                        obj_add(npc_coord, display_tea, 1, ^lootdrop_duration);
+                    }
+                    obj_add(npc_coord, cbhat5, 1, 600);
+                } else {
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(3 + $prestige))){
+                        mes("You have a sneaking suspicion you would have received another chompy hat.");
+                        ~give_display_tea;
+                    } else {
+                        mes("Oh no, you don't have enough tea! Drop any black Yeoman chompy hats you own.");
+                    }
+                }
+            } else if ( $obj1 = cbhat3 | calc( inv_total(inv, cbhat3) + inv_total(bank, cbhat3) ) > 0 ) {                  
+                if ( (calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) > calc(2 + $prestige)) ){
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(3 + $prestige))){
+                        ~give_display_tea;
+                    } else {
+                        mes("You already have enough tea.");
+                        obj_add(npc_coord, display_tea, 1, ^lootdrop_duration);
+                    }
+                    obj_add(npc_coord, cbhat4, 1, 600);
+                } else {
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(2 + $prestige))){
+                        mes("You have a sneaking suspicion you would have received another chompy hat.");
+                        ~give_display_tea;
+                    } else {
+                        mes("Oh no, you don't have enough tea! Drop any red Yeoman chompy hats you own.");
+                    }
+                }
+            } else if ( $obj1 = cbhat2 | calc( inv_total(inv, cbhat2) + inv_total(bank, cbhat2) ) > 0 ) {                  
+                if ( (calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) > calc(1 + $prestige)) ){
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(2 + $prestige))){
+                        ~give_display_tea;
+                    } else {
+                        mes("You already have enough tea.");
+                        obj_add(npc_coord, display_tea, 1, ^lootdrop_duration);
+                    }
+                    obj_add(npc_coord, cbhat3, 1, 600);
+                } else {
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(1 + $prestige))){
+                        mes("You have a sneaking suspicion you would have received another chompy hat.");
+                        ~give_display_tea;
+                    } else {
+                        mes("Oh no, you don't have enough tea! Drop any green Bowman chompy hats you own.");
+                    }
+                }
+            } else if ( $obj1 = cbhat1 | calc( inv_total(inv, cbhat1) + inv_total(bank, cbhat1) ) > 0 ) {                  
+                if ( (calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) > $prestige) ){
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(1 + $prestige))){
+                        ~give_display_tea;
+                    } else {
+                        mes("You already have enough tea.");
+                        obj_add(npc_coord, display_tea, 1, ^lootdrop_duration);
+                    }
+                    obj_add(npc_coord, cbhat2, 1, 600);
+                } else if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = $prestige)){
+                    mes("You have a sneaking suspicion you would have received another chompy hat.");
+                    ~give_display_tea;
+                }
+            } else if ((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = $prestige)) {
+                ~give_display_tea;
+                mes("Congratulations. You have reached the next chompy hat prestige.");
+                mes("Pick up new chompy hat drops and discard lower tiers.");
+                mes("(Do NOT drop your yellow Expert chompy hats!)");
+                mes("Keep at least one inventory slot free for display teas.");
+                mes("These must be kept in your bank or inventory to progress. Best of luck!");
+                obj_add(npc_coord, cbhat1, 1, 600);
+            } else {
+                obj_add(npc_coord, cbhat1, 1, 600);
+            }
+    } else {
+         ~roll_food;
+    }
+} else if (($cbhat18_total = 0) &
+           (calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = 0)) { // no hat and no tea
+        if (($obj1 = cbhat17 | inv_total(inv, cbhat17) > 0 | inv_total(bank, cbhat17) > 0)) {
+            obj_add(npc_coord, cbhat18, 1, 600);
+            session_log(^log_adventure, "Defeated a <npc_name> and received a Chompy Bird Hat!");
+        } else if (($obj1 = cbhat16 | inv_total(inv, cbhat16) > 0 | inv_total(bank, cbhat16) > 0)) {
+            obj_add(npc_coord, cbhat17, 1, 600);
+        } else if (($obj1 = cbhat15 | inv_total(inv, cbhat15) > 0 | inv_total(bank, cbhat15) > 0)) {
+            obj_add(npc_coord, cbhat16, 1, 600);
+        } else if (($obj1 = cbhat14 | inv_total(inv, cbhat14) > 0 | inv_total(bank, cbhat14) > 0)) {
+            obj_add(npc_coord, cbhat15, 1, 600);
+        } else if (($obj1 = cbhat13 | inv_total(inv, cbhat13) > 0 | inv_total(bank, cbhat13) > 0)) {
+            obj_add(npc_coord, cbhat14, 1, 600);
+        } else if (($obj1 = cbhat12 | inv_total(inv, cbhat12) > 0 | inv_total(bank, cbhat12) > 0)) {
+            obj_add(npc_coord, cbhat13, 1, 600);
+        } else if (($obj1 = cbhat11 | inv_total(inv, cbhat11) > 0 | inv_total(bank, cbhat11) > 0)) {
+            obj_add(npc_coord, cbhat12, 1, 600);
+        } else if (($obj1 = cbhat10 | inv_total(inv, cbhat10) > 0 | inv_total(bank, cbhat10) > 0)) {
+            obj_add(npc_coord, cbhat11, 1, 600);
+        } else if (($obj1 = cbhat9 | inv_total(inv, cbhat9) > 0 | inv_total(bank, cbhat9) > 0)) {
+            obj_add(npc_coord, cbhat10, 1, 600);
+        } else if (($obj1 = cbhat8 | inv_total(inv, cbhat8) > 0 | inv_total(bank, cbhat8) > 0)) {
+            obj_add(npc_coord, cbhat9, 1, 600);
+        } else if (($obj1 = cbhat7 | inv_total(inv, cbhat7) > 0 | inv_total(bank, cbhat7) > 0)) {
+            obj_add(npc_coord, cbhat8, 1, 600);
+        } else if (($obj1 = cbhat6 | inv_total(inv, cbhat6) > 0 | inv_total(bank, cbhat6) > 0)) {
+            obj_add(npc_coord, cbhat7, 1, 600);
+        } else if (($obj1 = cbhat5 | inv_total(inv, cbhat5) > 0 | inv_total(bank, cbhat5) > 0)) {
+            obj_add(npc_coord, cbhat6, 1, 600);
+        } else if (($obj1 = cbhat4 | inv_total(inv, cbhat4) > 0 | inv_total(bank, cbhat4) > 0)) {
+            obj_add(npc_coord, cbhat5, 1, 600);
+        } else if (($obj1 = cbhat3 | inv_total(inv, cbhat3) > 0 | inv_total(bank, cbhat3) > 0)) {
+            obj_add(npc_coord, cbhat4, 1, 600);
+        } else if (($obj1 = cbhat2 | inv_total(inv, cbhat2) > 0 | inv_total(bank, cbhat2) > 0)) {
+            obj_add(npc_coord, cbhat3, 1, 600);
+        } else if (($obj1 = cbhat1 | inv_total(inv, cbhat1) > 0 | inv_total(bank, cbhat1) > 0)) {
+            obj_add(npc_coord, cbhat2, 1, 600);
+        } else {
+            obj_add(npc_coord, cbhat1, 1, 600);
+        } 
+} else {
+    obj_add(npc_coord, cbhat1, 1, 600);
+    mes("Discard your display teas to start collecting chompy hats."); 
+}
+
+
+[proc,give_display_tea]()(namedobj, int)
+def_int $space = inv_freespace(inv);
+if($space = 0) {
+    mes("You gently set the cup of display tea down... on the ground.");
+}
+inv_add(inv, display_tea, 1);
+
+
+[proc,useful_quest_items]()(namedobj, int)
+def_int $random = 0;
+$random = random(12);
+
+if ($random = 0 & %waterfall_quest < ^waterfall_complete) {
+    obj_add(npc_coord, glarials_urn_full_waterfall_quest, 1, ^lootdrop_duration);
+} else if ($random = 1 & %hetty < ^hetty_complete) {
+    obj_add(npc_coord, rats_tail, 1, ^lootdrop_duration);
+} else if ($random = 2 & ( %fluffs < ^fluffs_complete )){
+    obj_add(npc_coord, seasoned_sardine, 1, ^lootdrop_duration);
+} else if ($random = 3 & %biohazard < ^biohazard_complete) {
+    obj_add(npc_coord, plaguesample, 1, ^lootdrop_duration);
+} else if ($random = 4 & %hunt < ^hunt_complete ) {
+    obj_add(npc_coord, karamja_rum, 1, ^lootdrop_duration);
+} else if ($random = 5 & %scorpcatcher < ^scorpcatcher_complete) {
+    obj_add(npc_coord, scorpioncagefull, 1, ^lootdrop_duration);
+} else if ($random = 6 & %druidquest < ^druid_complete) {
+    $random = random(4);
+
+    if ($random < 1) {
+        obj_add(npc_coord, enchanted_rat_meat, 1, ^lootdrop_duration);
+    } else if ($random < 2) {
+        obj_add(npc_coord, enchanted_beef, 1, ^lootdrop_duration);
+    } else if ($random < 3) {
+        obj_add(npc_coord, enchanted_bear_meat, 1, ^lootdrop_duration);
+    } else if ($random < 4) {
+        obj_add(npc_coord, enchanted_chicken, 1, ^lootdrop_duration);
+    }
+} else if ($random = 7 & %elenaquest < ^elena_complete) {
+    obj_add(npc_coord, hangover_cure, 1, ^lootdrop_duration);
+} else if ($random = 8 & %desertrescue < ^desertrescue_complete) {
+    obj_add(npc_coord, thprotodart, 1, ^lootdrop_duration);
+} else if ($random = 9 & ( %haunted < ^haunted_complete )) {
+    obj_add(npc_coord, oil_can, 1, ^lootdrop_duration);
+} else if ($random = 10 &  %itwatchtower < ^itwatchtower_complete ) {
+    $random = random(3);
+
+    if ($random < 1) {
+        obj_add(npc_coord, relicpart1, 1, ^lootdrop_duration);
+    } else if ($random < 2) {
+        obj_add(npc_coord, relicpart2, 1, ^lootdrop_duration);
+    } else if ($random < 3) {
+        obj_add(npc_coord, relicpart3, 1, ^lootdrop_duration);
+    }
+} else if ($random = 11 & %goblinquest < ^gobdip_complete) {
+    $random = random(3);
+
+    if ($random < 1) {
+        obj_add(npc_coord, goblin_armour_orange, 1, ^lootdrop_duration);
+    } else if ($random < 2) {
+        obj_add(npc_coord, goblin_armour_darkblue, 1, ^lootdrop_duration);
+    } else if ($random < 3) {
+        obj_add(npc_coord, goblin_armour, 1, ^lootdrop_duration);
+    }
+} else {
+    ~quest_junk_table;
+}
+
+// Name unconfirmed
+[proc,roll_food]()(namedobj, int)
+def_int $random = 0;
+$random = random(60);
+
+if ($random < 5) {
+    obj_add(npc_coord, macro_triffidfruit, 1, ^lootdrop_duration);
+} else if ($random < 25) {
+    obj_add(npc_coord, poison_chalice, 1, ^lootdrop_duration);
+} else if ($random < 28) {
+    obj_add(npc_coord, ugthanki_kebab_bad, 1, ^lootdrop_duration);
+} else if ($random < 42) {
+    obj_add(npc_coord, ugthanki_kebab, 1, ^lootdrop_duration);
+} else {
+    obj_add(npc_coord, kebab, 1, ^lootdrop_duration);
+}
+
+[proc,banana_left_next]()(namedobj)
+switch_obj (inv_getobj(worn, ^wearpos_lhand)) {
+    case banana_left : return(banana_left_bronze);
+    case banana_left_bronze : return(banana_left_iron);
+    case banana_left_iron : return(banana_left_steel);
+    case banana_left_steel : return(banana_left_black);
+    case banana_left_black : return(banana_left_mithril);
+    case banana_left_mithril : return(banana_left_adamant);
+    case banana_left_adamant : return(banana_left_rune);
+    case banana_left_rune : return(banana_left_dragon);
+    case default : return(null);
+}
+
+[proc,lucky_draw]()(namedobj, int)
+def_int $random = 0;
+$random = random(50);
+
+if ($random < 4) {
+    obj_add(npc_coord, cert_poison_chalice, 2, ^lootdrop_duration);
+} else if ($random < 10) {
+    $random = random(10);
+
+    if ($random < 4) {
+        obj_add(npc_coord, cert_ugthanki_kebab, 2, 600);
+    } else {
+        obj_add(npc_coord, cert_kebab, 2, ^lootdrop_duration);
+    }
+} else if ($random < 15) {
+    obj_add(npc_coord, feather, calc(40 + random(90)), 600);
+} else if ($random < 19) {
+    obj_add(npc_coord, cert_flax, 10, 600);
+} else if ($random < 27) {
+    obj_add(npc_coord, mithril_seed, calc(10 + random(20)), 600);
+} else if ($random < 29) {
+    def_namedobj $drop = ~banana_left_next;
+    def_int $rand_banana = 0;
+    switch_obj ($drop) {
+        case banana_left_bronze : $rand_banana = random(3);
+        case banana_left_iron : $rand_banana = random(4);
+        case banana_left_steel : $rand_banana = random(6);
+        case banana_left_black : $rand_banana = random(10);
+        case banana_left_mithril : $rand_banana = random(15);
+        case banana_left_adamant : $rand_banana = random(23);
+        case banana_left_rune : $rand_banana = random(35);
+        case banana_left_dragon : $rand_banana = random(46);
+        case default : $rand_banana = 999;
+    }
+    if ($rand_banana < 1) {
+        session_log(^log_adventure, "Defeated a <npc_name> and received a <oc_name($drop)>!");
+        obj_add(npc_coord, $drop, 1, 600);
+    } else {
+        obj_add(npc_coord, cert_bigoysterpearls, 1, ^lootdrop_duration);
+    }
+} else if ($random < 39) {
+    $random = random(10);
+
+    if ($random < 9) {
+        obj_add(npc_coord, casket, calc(4 + random(4)), 600);
+    } else {
+        obj_add(npc_coord, casket, calc(10 + random(9)), 600);
+    }
+} else if ($random < 41) {
+    ~chompy_hat_get;
+} else if (~chompy_hat_total > 0){
+    ~superrare_getitem;
+} else {
+    ~chompy_hat_get;
+}
+
+
+// Unobtainable item table
+[proc,unobtain_roll]()(namedobj, int)
+def_int $random = 0;
+$random = random(28);
+
+if (inv_total(worn, bunnyears) = 0 & inv_total(inv, bunnyears) = 0 & inv_total(bank, bunnyears) = 0) {
+    obj_add(npc_coord, bunnyears, 1, 600);
+} else if (inv_total(worn, scythe) = 0 & inv_total(inv, scythe) = 0 & inv_total(bank, scythe) = 0) {
+    obj_add(npc_coord, scythe, 1, 600);
+}
+
+if ($random < 1) {
+    obj_add(npc_coord, crystalshard_dagger, 1, 600);
+} else if ($random < 2) {
+    obj_add(npc_coord, mm_helper, 1, 600);
+} else if ($random < 3) {
+    obj_add(npc_coord, obj_4001, 1, 600);
+} else if ($random < 6) {
+    $random = random(24);
+
+    if ($random < 1) {
+        obj_add(npc_coord, boardgames_runelink_soulrune, 1, 600);
+    } else if ($random < 2) {
+        obj_add(npc_coord, boardgames_draughts_firerune_king, 1, 600);
+    } else if ($random < 3) {
+        obj_add(npc_coord, boardgames_draughts_waterrune_king, 1, 600);
+    } else if ($random < 4) {
+        obj_add(npc_coord, boardgames_draughts_earthrune_king, 1, 600);
+    } else if ($random < 5) {
+        obj_add(npc_coord, boardgames_draughts_airrune_king, 1, 600);
+    } else if ($random < 6) {
+        obj_add(npc_coord, boardgames_draughts_mindrune_king, 1, 600);
+    } else if ($random < 7) {
+        obj_add(npc_coord, boardgames_draughts_bodyrune_king, 1, 600);
+    } else if ($random < 8) {
+        obj_add(npc_coord, boardgames_draughts_naturerune_king, 1, 600);
+    } else if ($random < 9) {
+        obj_add(npc_coord, boardgames_draughts_chaosrune_king, 1, 600);
+    } else if ($random < 10) {
+        obj_add(npc_coord, boardgames_draughts_lawrune_king, 1, 600);
+    } else if ($random < 11) {
+        obj_add(npc_coord, boardgames_draughts_cosmicrune_king, 1, 600);
+    } else if ($random < 12) {
+        obj_add(npc_coord, boardgames_draughts_bloodrune_king, 1, 600);
+    } else if ($random < 13) {
+        obj_add(npc_coord, boardgames_draughts_soulrune_king, 1, 600);
+    } else if ($random < 14) {
+        obj_add(npc_coord, boardgames_runelink_firerune, 1, 600);
+    } else if ($random < 15) {
+        obj_add(npc_coord, boardgames_runelink_waterrune, 1, 600);
+    } else if ($random < 16) {
+        obj_add(npc_coord, boardgames_runelink_earthrune, 1, 600);
+    } else if ($random < 17) {
+        obj_add(npc_coord, boardgames_runelink_airrune, 1, 600);
+    } else if ($random < 18) {
+        obj_add(npc_coord, boardgames_runelink_mindrune, 1, 600);
+    } else if ($random < 19) {
+        obj_add(npc_coord, boardgames_runelink_bodyrune, 1, 600);
+    } else if ($random < 20) {
+        obj_add(npc_coord, boardgames_runelink_naturerune, 1, 600);
+    } else if ($random < 21) {
+        obj_add(npc_coord, boardgames_runelink_chaosrune, 1, 600);
+    } else if ($random < 22) {
+        obj_add(npc_coord, boardgames_runelink_lawrune, 1, 600);
+    } else if ($random < 23) {
+        obj_add(npc_coord, boardgames_runelink_cosmicrune, 1, 600);
+    } else if ($random < 24) {
+        obj_add(npc_coord, boardgames_runelink_bloodrune, 1, 600);
+    }
+} else if ($random < 10) {
+    $random = random(3);
+
+    if ($random < 1) {
+        obj_add(npc_coord, gauntlets_of_chaos, 1, 600);
+    } else if ($random < 2) {
+        obj_add(npc_coord, gauntlets_of_cooking, 1, 600);
+    } else if ($random < 3) {
+        obj_add(npc_coord, gauntlets_of_goldsmithing, 1, 600);
+    }
+} else if ($random < 11) {
+    obj_add(npc_coord, banana_left, 1, 600);
+} else if ($random < 12) {
+    obj_add(npc_coord, readbook_dummy, 1, 600);
+} else if ($random < 13) {
+    obj_add(npc_coord, viking_dummy_lid, 1, 600);
+} else if ($random < 14) {
+    obj_add(npc_coord, eadgar_fade_to_black_inv, 1, 600);
+} else if ($random < 15) {
+    obj_add(npc_coord, fade_to_black_inv, 1, 600);
+} else if ($random < 16) {
+    obj_add(npc_coord, zqcorpse, 1, 600);
+} else if ($random < 17) {
+    obj_add(npc_coord, gertrudekittens, 1, 600);
+} else if ($random < 18) {
+    obj_add(npc_coord, felinemedal, 1, 600);
+} else if ($random < 19) {
+    obj_add(npc_coord, castlewars_ticket, 1, 600);
+} else if ($random < 20) {
+    obj_add(npc_coord, trollromance_toboggon, 1, 600);
+} else if ($random < 21) {
+    $random = random(6);
+
+    if ($random < 1) {
+        obj_add(npc_coord, dummy_shoe1, 1, 600);
+    } else if ($random < 2) {
+        obj_add(npc_coord, dummy_shoe2, 1, 600);
+    } else if ($random < 3) {
+        obj_add(npc_coord, dummy_shoe3, 1, 600);
+    } else if ($random < 4) {
+        obj_add(npc_coord, dummy_shoe4, 1, 600);
+    } else if ($random < 5) {
+        obj_add(npc_coord, dummy_shoe5, 1, 600);
+    } else if ($random < 6) {
+        obj_add(npc_coord, dummy_shoe6, 1, 600);
+    }
+} else if ($random < 22) {
+    obj_add(npc_coord, 73_enfeeble, 1, 600);
+} else if ($random < 24) {
+    $random = random(4);
+
+    if ($random < 1) {
+        obj_add(npc_coord, regicide_alchemy_symbol1, 1, 600);
+    } else if ($random < 2) {
+        obj_add(npc_coord, regicide_alchemy_symbol2, 1, 600);
+    } else if ($random < 3) {
+        obj_add(npc_coord, regicide_alchemy_symbol3, 1, 600);
+    } else if ($random < 4) {
+        obj_add(npc_coord, regicide_alchemy_symbol4, 1, 600);
+    }
+} else if ($random < 25) {
+    obj_add(npc_coord, magic_strung_lyre, 1, 600);
+} else if ($random < 26) {
+    obj_add(npc_coord, viking_dummy_coin2, 1, 600);
+} else if ($random < 27) {
+    obj_add(npc_coord, mm_monkey_magic, 1, 600);
+} else if ($random < 28) {
+    obj_add(npc_coord, mm_monkey_wrench, 1, 600);
+}
+
+
+[proc,rare_roll]()(namedobj, int)
+def_namedobj $drop = null;
+def_int $random = 0;
+$random = random(50);
+
+if ($random < 1){
+    $drop = christmas_cracker;
+    inv_add(inv, $drop, 1);
+    session_log(^log_adventure, "Defeated a <npc_name> and received a <oc_name($drop)>!");
+} else {
+    ~edible_roll;
+}
+
+
+[proc,edible_roll]()(namedobj, int)
+def_namedobj $drop = null;
+def_int $random = 0;
+$random = random(2);
+
+if ($random < 1){
+    $drop = easter_egg;
+} else {
+    $drop = pumpkin;
+}
+inv_add(inv, $drop, 1);
+session_log(^log_adventure, "Defeated a <npc_name> and received a <oc_name($drop)>!");
+
+
+[proc,edible_roll_proc]()(namedobj, int)
+def_namedobj $drop = null;
+def_int $random = 0;
+$random = random(2);
+
+if ($random < 1){
+    $drop = cert_easter_egg;
+} else {
+    $drop = cert_pumpkin;
+}
+inv_add(inv, $drop, 1);
+session_log(^log_adventure, "Received a <oc_name($drop)>!");
+
+
+// Gilded drop table
+[proc,roll_gold](int $roll_gold_type)(namedobj)
+def_namedobj $drop = null;
+def_int $random = 0;
+$random = random(1000);
+
+if ($random < 1){
+    switch_int($roll_gold_type) {
+        case 1 : $drop = rune_full_helm_goldplate;
+        case 2 : $drop = rune_plateskirt_goldplate;
+        case 3 : $drop = rune_platelegs_goldplate;
+        case 4 : $drop = rune_kiteshield_goldplate;
+        case 5 : $drop = rune_platebody_goldplate;
+    }
+}
+return($drop);

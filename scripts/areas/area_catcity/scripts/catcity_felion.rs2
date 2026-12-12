@@ -60,7 +60,7 @@ if ($unc_random = 2) {
 }
 
 if (random(1000) = 0) {
-    obj_add(npc_coord, felil_lion, 1, ^lootdrop_duration);
+    obj_add(npc_coord, felil_lion, 1, 600);
 }
 ~catcity_felion_dismiss;
 

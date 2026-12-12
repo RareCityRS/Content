@@ -72,3 +72,4 @@ if (%tbwt_main >= ^tbwt_started & %tbwt_main < ^tbwt_complete & map_members = ^t
 } else {
     obj_add(npc_coord, mm_normal_monkey_bones, 1, ^lootdrop_duration);
 }
+~roll_tide;

@@ -16,3 +16,16 @@ def_int $random = random(2);
 if ($random < 1) {
     ~roll_tide;
 }
+
+[ai_queue3,dog_wild] @wild_dog_drop_table;
+[ai_queue3,dog_wild_2] @wild_dog_drop_table;
+
+[label,wild_dog_drop_table]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
+~strong_boi_roll;
+~roll_tide;
+~roll_tide;

@@ -74,3 +74,24 @@ queue(lumo_jailed_dialogue, 10, 0);
 queue(fade_clear, 0, 0);
 if(%mm_jail_count < 255) %mm_jail_count = add(%mm_jail_count, 1);
 ~objbox(steel_scimitar, "You are knocked unconscious by a blow to the head!", 250, 0, 0);
+
+[ai_queue3,mm_monkey_guard] @mm_guard_death;
+[ai_queue3,mm_duke] @mm_guard_death;
+[ai_queue3,mm_oipuis] @mm_guard_death;
+[ai_queue3,mm_ouhai] @mm_guard_death;
+[ai_queue3,mm_uodai] @mm_guard_death;
+[ai_queue3,mm_uyoro] @mm_guard_death;
+[ai_queue3,mm_religious_guard] @mm_guard_death;
+[ai_queue3,mm_religious_trapdoor_guard] @mm_guard_death;
+[ai_queue3,mm_padulah] @mm_guard_death;
+
+[label,mm_guard_death]
+gosub(npc_death);
+if (npc_findhero = ^false) {
+    return;
+}
+obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
+~strong_boi_roll;
+~strong_boi_roll;
+~strong_boi_roll;
+~roll_tide;

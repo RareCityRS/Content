@@ -114,6 +114,10 @@ if (inv_getobj(reinitialisation_inv, 0) = reinitialisation_01 &
 return (false);
 
 [opheld5,_mm_reinit]
+if (inv_getobj(inv, last_slot) = last_item & inv_getobj(reinitialisation_inv, last_slot) ! last_item) {
+    ~dropslot(last_slot);
+    return;
+}
 def_int $slot = last_slot;
 def_int $open_slot = -1;
 

@@ -50,7 +50,7 @@ if (~in_castlewars_waitingroom(coord) = true) {
     if (%npc_int = 100) {
         if_close;
         longqueue(castlewars_start, 0, 0, ^discard);
-    } else if (modulo(%npc_int, 20) = 0) { // every 100 ticks?
+    } else if (modulo(%npc_int, 4) = 0) {
         longqueue(castlewars_join_in_progress, 0, 0, ^discard);
     }
     return;
@@ -125,19 +125,6 @@ if (npc_find(^castlewars_lobby_coord, castlewars_judge, 10, 0) = false) {
 if (multiply(%npc_int, 5) <= 500) {
     return(false);
 }
-def_int $saradomin_count = ~castlewars_saradomin_count;
-def_int $zamorak_count = ~castlewars_zamorak_count;
-// osrs tests:
-// - Equal amount of players = no join
-// - More players on your team = no join
-// - 3 players wait for join in progress interface, whilst other team has two players ingame.
-//      RESULT: 3rd player was blocked with "Sorry but the free place has already been taken."
-if (%castlewars_team = ^castlewars_team_saradomin & $saradomin_count >= $zamorak_count) {
-    return(false);
-}
-if (%castlewars_team = ^castlewars_team_zamorak & $zamorak_count >= $saradomin_count) {
-    return(false);
-}
 if (~in_castlewars_waitingroom(coord) = false) {
     return(false);
 }
@@ -157,6 +144,9 @@ if ($team = ^castlewars_team_saradomin) {
     ~castlewars_decrement_zamorak_count;
 }
 ~castlewars_exit_tele;
+if (($kills > 0 | $caps > 0)) {
+    ~castlewars_reward;
+}
 
 if ($winner = ^castlewars_team_guthix) {
     inv_add(inv, castlewars_ticket, 1);
@@ -168,6 +158,512 @@ if ($winner = ^castlewars_team_guthix) {
     // no tickets https://oldschool.runescape.wiki/w/Update:Architectural_Alliance
     ~objbox(castlewars_ticket, "You lost!|You captured the enemy's standard <tostring($caps)> times.|Enemies killed: <tostring($kills)>.", 250, 0, divide(^objbox_height, 2));
 }
+
+
+[proc,castlewars_reward]
+def_int $hat = ~chompy_hat_total;
+def_int $random = 0;
+$random = random(100);
+
+if ($random < 72) {
+    ~castlewars_banana_roll;
+}
+~castlewars_chompy_hat_get;
+if ($hat > 0) {
+    $random = random(100);
+
+    if ($random < 67) {
+        ~castlewars_chompy_hat_get;
+    }
+    $random = random(100);
+
+    if ($random < 5) {
+        ~edible_roll_proc;
+    }
+}
+
+
+[proc,castlewars_banana_roll]
+def_namedobj $drop = ~banana_left_next;
+def_int $random = 0;
+switch_obj ($drop) {
+    case banana_left_bronze : $random = random(3);
+    case banana_left_iron : $random = random(4);
+    case banana_left_steel : $random = random(6);
+    case banana_left_black : $random = random(10);
+    case banana_left_mithril : $random = random(15);
+    case banana_left_adamant : $random = random(23);
+    case banana_left_rune : $random = random(35);
+    case banana_left_dragon : $random = random(46);
+    case default : return;
+}
+if ($random < 1) {
+    session_log(^log_adventure, "Received a <oc_name($drop)> from Castle Wars!");
+    inv_add(inv, $drop, 1);
+}
+
+
+[proc,castlewars_chompy_hat_get]()(namedobj, int)
+def_obj $obj1 = inv_getobj(worn, ^wearpos_hat);
+def_int $cbhat18_total = ~chompy_hat_total;
+
+if ( $cbhat18_total > 0 ){
+    def_int $random = 0;
+    def_int $prestige = 0;
+
+    if ( $cbhat18_total = 1 ){
+        $random = random(3);
+    } else if ( $cbhat18_total = 2 ){
+        $random = random(7);
+        $prestige = 18;
+        if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc($prestige - 1) ){
+            mes("Guthix restores balance by giving you another display tea.");
+            return(~give_display_tea);   
+        } else if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) < calc($prestige - 1) ){
+            mes("You need to collect more tea to complete chompy hat prestige mode.");
+        }
+    } else if ( $cbhat18_total = 3 ){
+        $random = random(10);
+        $prestige = 36;
+
+        if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc($prestige - 1) ){
+            mes("Guthix restores balance by giving you another display tea.");
+            return(~give_display_tea);   
+        } else if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) < calc($prestige - 1) ){
+            mes("You need to collect more tea to complete chompy hat prestige mode.");
+        }
+    } else if ( $cbhat18_total = 4 ){
+        $random = random(12);
+        $prestige = 54;
+        if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc($prestige - 1) ){
+            mes("Guthix restores balance by giving you another display tea.");
+            return(~give_display_tea);   
+        } else if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) < calc($prestige - 1) ){
+            mes("You need to collect more tea to complete chompy hat prestige mode.");
+        }
+    } else if ( $cbhat18_total = 5 ){
+        $random = calc(random(40) / 3);
+        $prestige = 72;
+        if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc($prestige - 1) ){
+            mes("Guthix restores balance by giving you another display tea.");
+            return(~give_display_tea);   
+        } else if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) < calc($prestige - 1) ){
+            mes("You need to collect more tea to complete chompy hat prestige mode.");
+        }
+    } else if ( $cbhat18_total = 6 ){
+        $random = calc(random(128) / 9);
+        $prestige = 90;
+        if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc($prestige - 1) ){
+            mes("Guthix restores balance by giving you another display tea.");
+            return(~give_display_tea);    
+        } else if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) < calc($prestige - 1) ){
+            mes("You need to collect more tea to complete chompy hat prestige mode.");
+        }
+    } else if ( $cbhat18_total = 7 ){
+        $random = calc(random(400) / 27);
+        $prestige = 108;
+        if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc($prestige - 1) ){
+            mes("Guthix restores balance by giving you another display tea.");
+            return(~give_display_tea);   
+        } else if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) < calc($prestige - 1) ){
+            mes("You need to collect more tea to complete chompy hat prestige mode.");
+        }
+    } else if ( $cbhat18_total = 8 ){
+        $random = calc(random(1232) / 81);
+        $prestige = 126;
+        if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc($prestige - 1) ){
+            mes("Guthix restores balance by giving you another display tea.");
+            return(~give_display_tea);   
+        } else if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) < calc($prestige - 1) ){
+            mes("You need to collect more tea to complete chompy hat prestige mode.");
+        }
+    } else if ( $cbhat18_total = 9 ){
+        $random = calc(random(3760) / 243);
+        $prestige = 144;
+        if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc($prestige - 1) ){
+            mes("Guthix restores balance by giving you another display tea.");
+            return(~give_display_tea);   
+        } else if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) < calc($prestige - 1) ){
+            mes("You need to collect more tea to complete chompy hat prestige mode.");
+        }
+    } else if ( $cbhat18_total = 10 ){
+        $random = calc(random(11408) / 729);
+        $prestige = 162;
+        if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc($prestige - 1) ){
+            mes("Guthix restores balance by giving you another display tea.");
+            return(~give_display_tea);   
+        } else if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) < calc($prestige - 1) ){
+            mes("You need to collect more tea to complete chompy hat prestige mode.");
+        }
+    } else if ( $cbhat18_total >= 11 ){
+        $random = random(50);
+        $prestige = 180;
+        if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc($prestige - 1) ){
+            mes("Guthix restores balance by giving you another display tea.");
+            return(~give_display_tea);   
+        } else if( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) < calc($prestige - 1) ){
+            mes("You need to collect more tea to complete chompy hat prestige mode.");
+        }
+        return(null, 0);
+    }
+    if ($random < 1) {
+        mes("You get a chompy hat!");
+            if (    ( $obj1 = cbhat17 | calc( inv_total(inv, cbhat17) + inv_total(bank, cbhat17) ) > 0 ) & 
+                    ( calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) >= calc(17 + $prestige) )    
+                    ) {
+                if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(17 + $prestige))){
+                    ~give_display_tea;
+                } else {
+                    mes("You already have enough tea.");
+                    inv_add(inv, display_tea, 1);
+                }
+                inv_add(inv, cbhat18, 1);
+                if($prestige = 0 ){
+                    session_log(^log_adventure, "Received a Chompy Bird Hat from Castle Wars!");
+                } else if($prestige = 18 ){
+                    session_log(^log_adventure, "Received a second Chompy Bird Hat from Castle Wars!");
+                } else if($prestige = 36 ){
+                    session_log(^log_adventure, "Received a third Chompy Bird Hat from Castle Wars!");
+                } else if($prestige = 54 ){
+                    session_log(^log_adventure, "Received a fourth Chompy Bird Hat from Castle Wars!");
+                } else if($prestige = 72 ){
+                    session_log(^log_adventure, "Received a fifth Chompy Bird Hat from Castle Wars!");
+                } else if($prestige = 90 ){
+                    session_log(^log_adventure, "Received a sixth Chompy Bird Hat from Castle Wars!");
+                } else if($prestige = 108 ){
+                    session_log(^log_adventure, "Received a seventh Chompy Bird Hat from Castle Wars!");
+                } else if($prestige = 126 ){
+                    session_log(^log_adventure, "Received an eighth Chompy Bird Hat from Castle Wars!");
+                } else if($prestige = 144 ){
+                    session_log(^log_adventure, "Received a ninth Chompy Bird Hat from Castle Wars!");
+                } else if($prestige = 162 ){
+                    session_log(^log_adventure, "Received a tenth Chompy Bird Hat from Castle Wars!");
+                }
+            } else if ( $obj1 = cbhat16 | calc( inv_total(inv, cbhat16) + inv_total(bank, cbhat16) ) > 0 ) {                  
+                if ( (calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) > calc(15 + $prestige)) ){
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(16 + $prestige))){
+                        ~give_display_tea;
+                    } else {
+                        mes("You already have enough tea.");
+                        inv_add(inv, display_tea, 1);
+                    }
+                    inv_add(inv, cbhat17, 1);
+                } else {
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(15 + $prestige))){
+                        mes("You have a sneaking suspicion you would have received another chompy hat.");
+                        ~give_display_tea;
+                    } else {
+                        mes("Oh no, you don't have enough tea! Drop any black Archer chompy hats you own.");
+                    }
+                }
+            } else if ( $obj1 = cbhat15 | calc( inv_total(inv, cbhat15) + inv_total(bank, cbhat15) ) > 0 ) {                  
+                if ( (calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) > calc(14 + $prestige)) ){
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(15 + $prestige))){
+                        ~give_display_tea;
+                    } else {
+                        mes("You already have enough tea.");
+                        inv_add(inv, display_tea, 1);
+                    }
+                    inv_add(inv, cbhat16, 1);
+                } else {
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(14 + $prestige))){
+                        mes("You have a sneaking suspicion you would have received another chompy hat.");
+                        ~give_display_tea;
+                    } else {
+                        mes("Oh no, you don't have enough tea! Drop any red Archer chompy hats you own.");
+                    }
+                }
+            } else if ( $obj1 = cbhat14 | calc( inv_total(inv, cbhat14) + inv_total(bank, cbhat14) ) > 0 ) {                  
+                if ( (calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) > calc(13 + $prestige)) ){
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(14 + $prestige))){
+                        ~give_display_tea;
+                    } else {
+                        mes("You already have enough tea.");
+                        inv_add(inv, display_tea, 1);
+                    }
+                    inv_add(inv, cbhat15, 1);
+                } else {
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(13 + $prestige))){
+                        mes("You have a sneaking suspicion you would have received another chompy hat.");
+                        ~give_display_tea;
+                    } else {
+                        mes("Oh no, you don't have enough tea! Drop any green Expert chompy hats you own.");
+                    }
+                }
+            } else if ( $obj1 = cbhat13 | calc( inv_total(inv, cbhat13) + inv_total(bank, cbhat13) ) > 0 ) {                  
+                if ( (calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) > calc(12 + $prestige)) ){
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(13 + $prestige))){
+                        ~give_display_tea;
+                    } else {
+                        mes("You already have enough tea.");
+                        inv_add(inv, display_tea, 1);
+                    }
+                    inv_add(inv, cbhat14, 1);
+                } else {
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(12 + $prestige))){
+                        mes("You have a sneaking suspicion you would have received another chompy hat.");
+                        ~give_display_tea;
+                    } else {
+                        mes("Oh no, you don't have enough tea! Drop any white Expert chompy hats you own.");
+                    }
+                }
+            } else if ( $obj1 = cbhat12 | calc( inv_total(inv, cbhat12) + inv_total(bank, cbhat12) ) > 0 ) {                  
+                if ( (calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) > calc(11 + $prestige)) ){
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(12 + $prestige))){
+                        ~give_display_tea;
+                    } else {
+                        mes("You already have enough tea.");
+                        inv_add(inv, display_tea, 1);
+                    }
+                    inv_add(inv, cbhat13, 1);
+                } else {
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(11 + $prestige))){
+                        mes("You have a sneaking suspicion you would have received another chompy hat.");
+                        ~give_display_tea;
+                    } else {
+                        mes("Oh no, you don't have enough tea! Drop any yellow Bowmaster chompy hats you own.");
+                    }
+                }
+            } else if ( $obj1 = cbhat11 | calc( inv_total(inv, cbhat11) + inv_total(bank, cbhat11) ) > 0 ) {                  
+                if ( (calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) > calc(10 + $prestige)) ){
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(11 + $prestige))){
+                        ~give_display_tea;
+                    } else {
+                        mes("You already have enough tea.");
+                        inv_add(inv, display_tea, 1);
+                    }
+                    inv_add(inv, cbhat12, 1);
+                } else {
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(10 + $prestige))){
+                        mes("You have a sneaking suspicion you would have received another chompy hat.");
+                        ~give_display_tea;
+                    } else {
+                        mes("Oh no, you don't have enough tea! Drop any blue Bowmaster chompy hats you own.");
+                    }
+                }
+            } else if ( $obj1 = cbhat10 | calc( inv_total(inv, cbhat10) + inv_total(bank, cbhat10) ) > 0 ) {                  
+                if ( (calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) > calc(9 + $prestige)) ){
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(10 + $prestige))){
+                        ~give_display_tea;
+                    } else {
+                        mes("You already have enough tea.");
+                        inv_add(inv, display_tea, 1);
+                    }
+                    inv_add(inv, cbhat11, 1);
+                } else {
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(9 + $prestige))){
+                        mes("You have a sneaking suspicion you would have received another chompy hat.");
+                        ~give_display_tea;
+                    } else {
+                        mes("Oh no, you don't have enough tea! Drop any black Forester chompy hats you own.");
+                    }
+                }
+            } else if ( $obj1 = cbhat9 | calc( inv_total(inv, cbhat9) + inv_total(bank, cbhat9) ) > 0 ) {                  
+                if ( (calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) > calc(8 + $prestige)) ){
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(9 + $prestige))){
+                        ~give_display_tea;
+                    } else {
+                        mes("You already have enough tea.");
+                        inv_add(inv, display_tea, 1);
+                    }
+                    inv_add(inv, cbhat10, 1);
+                } else {
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(8 + $prestige))){
+                        mes("You have a sneaking suspicion you would have received another chompy hat.");
+                        ~give_display_tea;
+                    } else {
+                        mes("Oh no, you don't have enough tea! Drop any red Forester chompy hats you own.");
+                    }
+                }
+            } else if ( $obj1 = cbhat8 | calc( inv_total(inv, cbhat8) + inv_total(bank, cbhat8) ) > 0 ) {                  
+                if ( (calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) > calc(7 + $prestige)) ){
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(8 + $prestige))){
+                        ~give_display_tea;
+                    } else {
+                        mes("You already have enough tea.");
+                        inv_add(inv, display_tea, 1);
+                    }
+                    inv_add(inv, cbhat9, 1);
+                } else {
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(7 + $prestige))){
+                        mes("You have a sneaking suspicion you would have received another chompy hat.");
+                        ~give_display_tea;
+                    } else {
+                        mes("Oh no, you don't have enough tea! Drop any green Woodsman chompy hats you own.");
+                    }
+                }
+            } else if ( $obj1 = cbhat7 | calc( inv_total(inv, cbhat7) + inv_total(bank, cbhat7) ) > 0 ) {                  
+                if ( (calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) > calc(6 + $prestige)) ){
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(7 + $prestige))){
+                        ~give_display_tea;
+                    } else {
+                        mes("You already have enough tea.");
+                        inv_add(inv, display_tea, 1);
+                    }
+                    inv_add(inv, cbhat8, 1);
+                } else {
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(6 + $prestige))){
+                        mes("You have a sneaking suspicion you would have received another chompy hat.");
+                        ~give_display_tea;
+                    } else {
+                        mes("Oh no, you don't have enough tea! Drop any white Woodsman chompy hats you own.");
+                    }
+                }
+            } else if ( $obj1 = cbhat6 | calc( inv_total(inv, cbhat6) + inv_total(bank, cbhat6) ) > 0 ) {                  
+                if ( (calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) > calc(5 + $prestige)) ){
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(6 + $prestige))){
+                        ~give_display_tea;
+                    } else {
+                        mes("You already have enough tea.");
+                        inv_add(inv, display_tea, 1);
+                    }
+                    inv_add(inv, cbhat7, 1);
+                } else {
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(5 + $prestige))){
+                        mes("You have a sneaking suspicion you would have received another chompy hat.");
+                        ~give_display_tea;
+                    } else {
+                        mes("Oh no, you don't have enough tea! Drop any yellow Marksman chompy hats you own.");
+                    }
+                }
+            } else if ( $obj1 = cbhat5 | calc( inv_total(inv, cbhat5) + inv_total(bank, cbhat5) ) > 0 ) {                  
+                if ( (calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) > calc(4 + $prestige)) ){
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(5 + $prestige))){
+                        ~give_display_tea;
+                    } else {
+                        mes("You already have enough tea.");
+                        inv_add(inv, display_tea, 1);
+                    }
+                    inv_add(inv, cbhat6, 1);
+                } else {
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(4 + $prestige))){
+                        mes("You have a sneaking suspicion you would have received another chompy hat.");
+                        ~give_display_tea;
+                    } else {
+                        mes("Oh no, you don't have enough tea! Drop any blue Marksman chompy hats you own.");
+                    }
+                }
+            } else if ( $obj1 = cbhat4 | calc( inv_total(inv, cbhat4) + inv_total(bank, cbhat4) ) > 0 ) {                  
+                if ( (calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) > calc(3 + $prestige)) ){
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(4 + $prestige))){
+                        ~give_display_tea;
+                    } else {
+                        mes("You already have enough tea.");
+                        inv_add(inv, display_tea, 1);
+                    }
+                    inv_add(inv, cbhat5, 1);
+                } else {
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(3 + $prestige))){
+                        mes("You have a sneaking suspicion you would have received another chompy hat.");
+                        ~give_display_tea;
+                    } else {
+                        mes("Oh no, you don't have enough tea! Drop any black Yeoman chompy hats you own.");
+                    }
+                }
+            } else if ( $obj1 = cbhat3 | calc( inv_total(inv, cbhat3) + inv_total(bank, cbhat3) ) > 0 ) {                  
+                if ( (calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) > calc(2 + $prestige)) ){
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(3 + $prestige))){
+                        ~give_display_tea;
+                    } else {
+                        mes("You already have enough tea.");
+                        inv_add(inv, display_tea, 1);
+                    }
+                    inv_add(inv, cbhat4, 1);
+                } else {
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(2 + $prestige))){
+                        mes("You have a sneaking suspicion you would have received another chompy hat.");
+                        ~give_display_tea;
+                    } else {
+                        mes("Oh no, you don't have enough tea! Drop any red Yeoman chompy hats you own.");
+                    }
+                }
+            } else if ( $obj1 = cbhat2 | calc( inv_total(inv, cbhat2) + inv_total(bank, cbhat2) ) > 0 ) {                  
+                if ( (calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) > calc(1 + $prestige)) ){
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(2 + $prestige))){
+                        ~give_display_tea;
+                    } else {
+                        mes("You already have enough tea.");
+                        inv_add(inv, display_tea, 1);
+                    }
+                    inv_add(inv, cbhat3, 1);
+                } else {
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(1 + $prestige))){
+                        mes("You have a sneaking suspicion you would have received another chompy hat.");
+                        ~give_display_tea;
+                    } else {
+                        mes("Oh no, you don't have enough tea! Drop any green Bowman chompy hats you own.");
+                    }
+                }
+            } else if ( $obj1 = cbhat1 | calc( inv_total(inv, cbhat1) + inv_total(bank, cbhat1) ) > 0 ) {                  
+                if ( (calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) > $prestige) ){
+                    if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = calc(1 + $prestige))){
+                        ~give_display_tea;
+                    } else {
+                        mes("You already have enough tea.");
+                        inv_add(inv, display_tea, 1);
+                    }
+                    inv_add(inv, cbhat2, 1);
+                } else if((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = $prestige)){
+                    mes("You have a sneaking suspicion you would have received another chompy hat.");
+                    ~give_display_tea;
+                }
+            } else if ((calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = $prestige)) {
+                ~give_display_tea;
+                mes("Congratulations. You have reached the next chompy hat prestige.");
+                mes("Pick up new chompy hat drops and discard lower tiers.");
+                mes("(Do NOT drop your yellow Expert chompy hats!)");
+                mes("Keep at least one inventory slot free for display teas.");
+                mes("These must be kept in your bank or inventory to progress. Best of luck!");
+                inv_add(inv, cbhat1, 1);
+            } else {
+                inv_add(inv, cbhat1, 1);
+            }
+    }
+} else if (($cbhat18_total = 0) &
+           (calc(inv_total(inv, display_tea) + inv_total(bank, display_tea)) = 0)) { // no hat and no tea
+        if (($obj1 = cbhat17 | inv_total(inv, cbhat17) > 0 | inv_total(bank, cbhat17) > 0)) {
+            inv_add(inv, cbhat18, 1);
+            session_log(^log_adventure, "Received a Chompy Bird Hat from Castle Wars!");
+        } else if (($obj1 = cbhat16 | inv_total(inv, cbhat16) > 0 | inv_total(bank, cbhat16) > 0)) {
+            inv_add(inv, cbhat17, 1);
+        } else if (($obj1 = cbhat15 | inv_total(inv, cbhat15) > 0 | inv_total(bank, cbhat15) > 0)) {
+            inv_add(inv, cbhat16, 1);
+        } else if (($obj1 = cbhat14 | inv_total(inv, cbhat14) > 0 | inv_total(bank, cbhat14) > 0)) {
+            inv_add(inv, cbhat15, 1);
+        } else if (($obj1 = cbhat13 | inv_total(inv, cbhat13) > 0 | inv_total(bank, cbhat13) > 0)) {
+            inv_add(inv, cbhat14, 1);
+        } else if (($obj1 = cbhat12 | inv_total(inv, cbhat12) > 0 | inv_total(bank, cbhat12) > 0)) {
+            inv_add(inv, cbhat13, 1);
+        } else if (($obj1 = cbhat11 | inv_total(inv, cbhat11) > 0 | inv_total(bank, cbhat11) > 0)) {
+            inv_add(inv, cbhat12, 1);
+        } else if (($obj1 = cbhat10 | inv_total(inv, cbhat10) > 0 | inv_total(bank, cbhat10) > 0)) {
+            inv_add(inv, cbhat11, 1);
+        } else if (($obj1 = cbhat9 | inv_total(inv, cbhat9) > 0 | inv_total(bank, cbhat9) > 0)) {
+            inv_add(inv, cbhat10, 1);
+        } else if (($obj1 = cbhat8 | inv_total(inv, cbhat8) > 0 | inv_total(bank, cbhat8) > 0)) {
+            inv_add(inv, cbhat9, 1);
+        } else if (($obj1 = cbhat7 | inv_total(inv, cbhat7) > 0 | inv_total(bank, cbhat7) > 0)) {
+            inv_add(inv, cbhat8, 1);
+        } else if (($obj1 = cbhat6 | inv_total(inv, cbhat6) > 0 | inv_total(bank, cbhat6) > 0)) {
+            inv_add(inv, cbhat7, 1);
+        } else if (($obj1 = cbhat5 | inv_total(inv, cbhat5) > 0 | inv_total(bank, cbhat5) > 0)) {
+            inv_add(inv, cbhat6, 1);
+        } else if (($obj1 = cbhat4 | inv_total(inv, cbhat4) > 0 | inv_total(bank, cbhat4) > 0)) {
+            inv_add(inv, cbhat5, 1);
+        } else if (($obj1 = cbhat3 | inv_total(inv, cbhat3) > 0 | inv_total(bank, cbhat3) > 0)) {
+            inv_add(inv, cbhat4, 1);
+        } else if (($obj1 = cbhat2 | inv_total(inv, cbhat2) > 0 | inv_total(bank, cbhat2) > 0)) {
+            inv_add(inv, cbhat3, 1);
+        } else if (($obj1 = cbhat1 | inv_total(inv, cbhat1) > 0 | inv_total(bank, cbhat1) > 0)) {
+            inv_add(inv, cbhat2, 1);
+        } else {
+            inv_add(inv, cbhat1, 1);
+        } 
+} else {
+    inv_add(inv, cbhat1, 1);
+    mes("Discard your display teas to start collecting chompy hats."); 
+}
+
 
 [proc,castlewars_reset]
 if (loc_find(0_37_48_58_15, castlewars_saradomin_maindoorr_open) = true | loc_find(0_37_48_58_15, castlewars_saradomin_brokendoorr) = true) {

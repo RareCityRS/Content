@@ -13,10 +13,10 @@ if (%action_delay < map_clock) {
 }
 anim(oc_param($pickaxe, mining_animation), 0);
 mes("You swing your pick at the rock.");
+p_oploc(3);
 if (%action_delay = map_clock) {
     @castlewars_mining_roll;
 }
-p_oploc(3);
 
 
 [label,castlewars_mining_continue]
@@ -40,8 +40,13 @@ if (%action_delay < map_clock) {
 
 
 [label,castlewars_mining_roll]
+if (loc_type = castlewars_cavewall_rockslide) {
+    stat_advance(mining, 100);
+}
 if (stat_random(mining, 15, 255) = true) { // todo: figure out exact rate, for now its same as picking lock
-    p_delay(0); // https://youtu.be/0lPiEWFcXTM?t=36
+    if (loc_type ! castlewars_cavewall_rockslide) {
+        p_delay(0); // https://youtu.be/0lPiEWFcXTM?t=36
+    }
     if (loc_type = castlewars_blocked_tunnel_1) {
         loc_change(castlewars_blocked_tunnel_2, ^max_32bit_int);
         mes("You manage to remove some of the rocks.");
@@ -51,7 +56,6 @@ if (stat_random(mining, 15, 255) = true) { // todo: figure out exact rate, for n
         mes("You manage to clear the rest of the rocks.");
         anim(null, 0);
     } else if (loc_type = castlewars_cavewall_rockslide) {
-        anim(null, 0);
         @castlewars_collapse_tunnel;
     }
     p_oploc(3);

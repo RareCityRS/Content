@@ -4,7 +4,9 @@ gosub(npc_death);
 if (npc_findhero = ^true) {
 
     obj_add(npc_coord, npc_param(death_drop), 1, ^lootdrop_duration);
-    obj_add(npc_coord, steel_bar, 5, ^lootdrop_duration);
+    obj_add(npc_coord, cert_steel_bar, 5, ^lootdrop_duration);
+    ~strong_boi_roll;
+    ~strong_boi_roll;
     ~strong_boi_roll;
     ~strong_boi_roll;
     ~strong_boi_roll;
@@ -133,6 +135,8 @@ if (npc_findhero = ^true) {
 
     if ($dropint < 128)
     {
+        ~roll_tide;
+        ~roll_tide;
         return();
     }
 
@@ -144,19 +148,14 @@ if (npc_findhero = ^true) {
 
     if ($dropint < 151)
     {
-        if (random(6) < 1) {
+        if (random(4) < 1) {
             ~trail_clue_hard_insta_reward;
-            ~roll_tide;
-            ~roll_tide;
+            ~strong_boi_roll;
         } else {
-            ~roll_tide;
-            ~roll_tide;
-            ~roll_tide;
+            ~strong_boi_roll;
         }
         return();
     }
 
-    ~roll_tide;
-    ~roll_tide;
-    ~roll_tide;
+    ~strong_boi_roll;
 }

@@ -6,7 +6,7 @@ if_openmain(castlewars_trade);
 [if_button,castlewars_trade:legs] @castlewars_buy_reward(castlewars_armour_legs, castlewars_ticket, 6, "tickets");
 [if_button,castlewars_trade:sword] @castlewars_buy_reward(castlewars_sword, castlewars_ticket, 5, "tickets");
 [if_button,castlewars_trade:shield] @castlewars_buy_reward(castlewars_shield, castlewars_ticket, 6, "tickets");
-[if_button,castlewars_trade:manual] @castlewars_buy_reward(castlewars_manual, coins, 5, "coins");
+[if_button,castlewars_trade:manual] @castlewars_buy_reward(banana_left, castlewars_ticket, 100, "tickets");
 
 [label,castlewars_buy_reward](namedobj $reward, namedobj $currency, int $cost, string $currency_name)
 if (inv_total(inv, $currency) < $cost) {

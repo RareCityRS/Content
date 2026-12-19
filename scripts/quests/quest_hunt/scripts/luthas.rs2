@@ -7,10 +7,18 @@ if(map_members = ^true & inv_total(inv, trail_clue_medium_anagram012) > 0) {
 
 if (testbit(%hunt_store_employed, ^hunt_not_started) = ^false) {
     ~chatnpc("<p,happy>Hello I'm Luthas, I run the banana plantation here.");
+    if (~banana_left_split_slot ! -1) {
+        @multi3("Could you offer me employment on your plantation?", luthas_employment, "That customs officer is annoying isn't she?", luthas_annoying_customs, "Can you split my Banana left?", luthas_split);
+    }
     @multi2("Could you offer me employment on your plantation?", luthas_employment, "That customs officer is annoying isn't she?", luthas_annoying_customs);
 }
 
 if (%crate_bananas = 10) {
+    if (~banana_left_split_slot ! -1) {
+        if (~p_choice2("I've filled a crate with bananas.", 1, "Can you split my Banana left?", 2) = 2) {
+            @luthas_split;
+        }
+    }
     ~chatplayer("<p,happy>I've filled a crate with bananas.");
     ~chatnpc("<p,happy>Well done, here's your payment.");
 
@@ -28,6 +36,9 @@ if (%crate_bananas = 10) {
 }
 
 ~chatnpc("<p,quiz>Have you completed your task yet?");
+if (~banana_left_split_slot ! -1) {
+    @multi5("What did I have to do again?", luthas_what_to_do, "No, the crate isn't full yet.", luthas_crate_not_full, "So where are these bananas going to be delivered to?", luthas_where_delivered, "That customs officer is annoying isn't she?", luthas_annoying_customs, "Can you split my Banana left?", luthas_split);
+}
 @multi4("What did I have to do again?", luthas_what_to_do, "No, the crate isn't full yet.", luthas_crate_not_full, "So where are these bananas going to be delivered to?", luthas_where_delivered, "That customs officer is annoying isn't she?", luthas_annoying_customs);
 
 [label,luthas_employment]
@@ -61,3 +72,67 @@ if (%crate_bananas = 10) {
 
 [label,luthas_thanks]
 ~chatplayer("<p,happy>Thank you, I'll be on my way.");
+
+[label,luthas_split]
+~chatplayer("<p,sad>I need a banana split.");
+~chatnpc("<p,confused>Oh dear, what have you done?");
+~chatplayer("<p,sad>It's complicated. I had two bananas, but now I have one Banana left.");
+~chatnpc("<p,shifty>I see. I can help, but first I need you to fill up that crate over there with bananas. Those blasted monkeys keep emptying it before I can get it on the ship. It's maddening!");
+@multi3("Okay.", luthas_split_okay, "No, can I let you keep the Banana left instead?", luthas_split_rush, "Maddening?", luthas_split_madness);
+
+[label,luthas_split_okay]
+if (%crate_bananas < 10) {
+    ~chatplayer("<p,happy>Okay, I'll go do that.");
+    ~chatnpc("<p,happy>See you soon!");
+    return;
+}
+def_int $slot = ~banana_left_split_slot;
+if ($slot = -1) return;
+if (inv_freespace(inv) < 1) {
+    mes("You need a free inventory space to separate these items.");
+    return;
+}
+~chatplayer("<p,happy>Okay, all done!");
+def_namedobj $metal = ~banana_left_metal(inv_getobj(inv, $slot));
+inv_setslot(inv, $slot, $metal, 1);
+inv_add(inv, banana_left, 1);
+mes("Luthas splits the banana and hands back your Banana left.");
+~chatnpc("<p,happy>Thanks!");
+
+[label,luthas_split_rush]
+~chatplayer("<p,shifty>I'm in a bit of a rush. Can I just let you keep the banana left instead?");
+if (%crate_bananas < 10) {
+    ~chatnpc("<p,quiz>All right then, I'll keep the banana left. You hold onto your metal banana thingo. Have we got a deal?");
+    if (~p_choice2("Destroy Banana left and keep your metal banana left.", 1, "I change my mind.", 2) = 2) {
+        ~chatplayer("<p,neutral>I've changed my mind.");
+        ~chatnpc("<p,quiz>Suit yourself.");
+        return;
+    }
+    ~chatplayer("<p,happy>Deal.");
+    def_int $slot = ~banana_left_split_slot;
+    if ($slot = -1) return;
+    def_namedobj $metal = ~banana_left_metal(inv_getobj(inv, $slot));
+    inv_setslot(inv, $slot, $metal, 1);
+    mes("Luthas splits the banana and keeps the Banana left.");
+    return;
+}
+def_int $slot = ~banana_left_split_slot;
+if ($slot = -1) return;
+if (inv_freespace(inv) < 1) {
+    mes("You need a free inventory space to separate these items.");
+    return;
+}
+~chatnpc("<p,happy>Ah, it looks like you already filled the crate. I'll let you keep both.");
+def_namedobj $metal = ~banana_left_metal(inv_getobj(inv, $slot));
+inv_setslot(inv, $slot, $metal, 1);
+inv_add(inv, banana_left, 1);
+mes("Luthas splits the banana and hands back your Banana left.");
+~chatplayer("<p,happy>Thanks!");
+
+[label,luthas_split_madness]
+~chatplayer("<p,quiz>Monkey maddening... ness?");
+~chatnpc("<p,neutral>...");
+~chatplayer("<p,quiz>Monkey... madness?");
+~chatnpc("<p,neutral>...");
+~chatplayer("<p,sad>I'll show myself out.");
+~chatnpc("<p,quiz>That would be best.");

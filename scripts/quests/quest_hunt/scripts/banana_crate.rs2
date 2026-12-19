@@ -23,7 +23,7 @@ if (last_useitem ! banana & last_useitem ! karamja_rum & last_useitem ! tbwt_sli
     return;
 }
 
-if (testbit(%hunt_store_employed, ^hunt_not_started) = ^false) {
+if (last_useitem ! banana & testbit(%hunt_store_employed, ^hunt_not_started) = ^false) {
     mes("Why would I want to do that?");
     return;
 }

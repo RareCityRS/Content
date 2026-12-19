@@ -32,3 +32,8 @@
 ^catcity_medal_charge_price = 100
 ^catcity_medal_charge_max = 100
 ^catcity_fish_price_best = 90
+^catcity_rowboat_price = 20
+^catcity_rowboat_shilo = 0_43_46_11_11
+^catcity_rowboat_tbw = 0_43_48_6_25
+^catcity_rowboat_shilo_route = 14
+^catcity_rowboat_tbw_route = 15

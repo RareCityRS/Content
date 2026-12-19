@@ -666,6 +666,7 @@ param=stabdefence,3
 param=slashdefence,4
 param=crushdefence,4
 param=strengthbonus,3
+cost=1000
 iop2=Wear
 wearpos=quiver
 
@@ -678,6 +679,7 @@ model=inv_halberd
 2dyan=400
 2dxan=224
 weight=10lb
+cost=1000
 
 [warhammer]
 name=Warhammer
@@ -688,6 +690,7 @@ model=inv_warhammer
 2dyan=456
 2dxan=344
 weight=4lb
+cost=1000
 
 [javelin]
 name=Javelin
@@ -698,6 +701,7 @@ model=inv_javelin
 2dyan=1964
 2dxan=268
 weight=3lb
+cost=1000
 
 [scythe]
 name=Scythe

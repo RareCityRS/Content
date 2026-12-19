@@ -2392,15 +2392,106 @@ if ($random < 5) {
 [proc,banana_left_next]()(namedobj)
 switch_obj (inv_getobj(worn, ^wearpos_lhand)) {
     case banana_left : return(banana_left_bronze);
-    case banana_left_bronze : return(banana_left_iron);
-    case banana_left_iron : return(banana_left_steel);
-    case banana_left_steel : return(banana_left_black);
-    case banana_left_black : return(banana_left_mithril);
-    case banana_left_mithril : return(banana_left_adamant);
-    case banana_left_adamant : return(banana_left_rune);
-    case banana_left_rune : return(banana_left_dragon);
+    case banana_left_bronze, banana_left_bronze_b, banana_left_br : return(banana_left_iron);
+    case banana_left_iron, banana_left_iron_b, banana_left_i : return(banana_left_steel);
+    case banana_left_steel, banana_left_steel_b, banana_left_s : return(banana_left_black);
+    case banana_left_black, banana_left_black_b, banana_left_bl : return(banana_left_mithril);
+    case banana_left_mithril, banana_left_mithril_b, banana_left_m : return(banana_left_adamant);
+    case banana_left_adamant, banana_left_adamant_b, banana_left_a : return(banana_left_rune);
+    case banana_left_rune, banana_left_rune_b, banana_left_r : return(banana_left_dragon);
     case default : return(null);
 }
+
+[proc,banana_left_metal](obj $item)(namedobj)
+switch_obj ($item) {
+    case banana_left_bronze_b, banana_left_br : return(banana_left_bronze);
+    case banana_left_iron_b, banana_left_i : return(banana_left_iron);
+    case banana_left_steel_b, banana_left_s : return(banana_left_steel);
+    case banana_left_black_b, banana_left_bl : return(banana_left_black);
+    case banana_left_mithril_b, banana_left_m : return(banana_left_mithril);
+    case banana_left_adamant_b, banana_left_a : return(banana_left_adamant);
+    case banana_left_rune_b, banana_left_r : return(banana_left_rune);
+    case banana_left_dragon_b, banana_left_d : return(banana_left_dragon);
+    case default : return(null);
+}
+
+[opheldu,banana_left]
+switch_obj (last_useitem) {
+    case banana_left_bronze : @banana_left_combine(banana_left_bronze, banana_left_br);
+    case banana_left_iron : @banana_left_combine(banana_left_iron, banana_left_i);
+    case banana_left_steel : @banana_left_combine(banana_left_steel, banana_left_s);
+    case banana_left_black : @banana_left_combine(banana_left_black, banana_left_bl);
+    case banana_left_mithril : @banana_left_combine(banana_left_mithril, banana_left_m);
+    case banana_left_adamant : @banana_left_combine(banana_left_adamant, banana_left_a);
+    case banana_left_rune : @banana_left_combine(banana_left_rune, banana_left_r);
+    case banana_left_dragon : @banana_left_combine(banana_left_dragon, banana_left_d);
+}
+~displaymessage(^dm_default);
+
+[opheldu,banana_left_bronze]
+if (last_useitem = banana_left) @banana_left_combine(banana_left_bronze, banana_left_bronze_b);
+~displaymessage(^dm_default);
+
+[opheldu,banana_left_iron]
+if (last_useitem = banana_left) @banana_left_combine(banana_left_iron, banana_left_iron_b);
+~displaymessage(^dm_default);
+
+[opheldu,banana_left_steel]
+if (last_useitem = banana_left) @banana_left_combine(banana_left_steel, banana_left_steel_b);
+~displaymessage(^dm_default);
+
+[opheldu,banana_left_black]
+if (last_useitem = banana_left) @banana_left_combine(banana_left_black, banana_left_black_b);
+~displaymessage(^dm_default);
+
+[opheldu,banana_left_mithril]
+if (last_useitem = banana_left) @banana_left_combine(banana_left_mithril, banana_left_mithril_b);
+~displaymessage(^dm_default);
+
+[opheldu,banana_left_adamant]
+if (last_useitem = banana_left) @banana_left_combine(banana_left_adamant, banana_left_adamant_b);
+~displaymessage(^dm_default);
+
+[opheldu,banana_left_rune]
+if (last_useitem = banana_left) @banana_left_combine(banana_left_rune, banana_left_rune_b);
+~displaymessage(^dm_default);
+
+[opheldu,banana_left_dragon]
+if (last_useitem = banana_left) @banana_left_combine(banana_left_dragon, banana_left_dragon_b);
+~displaymessage(^dm_default);
+
+[label,banana_left_combine](obj $metal, namedobj $result)
+if (inv_total(inv, $metal) < 1 | inv_total(inv, banana_left) < 1) return;
+inv_del(inv, $metal, 1);
+inv_del(inv, banana_left, 1);
+inv_add(inv, $result, 1);
+
+[proc,banana_left_death_keep]
+def_int $i = 0;
+def_obj $item;
+while ($i < inv_size(inv)) {
+    $item = inv_getobj(inv, $i);
+    if (~banana_left_metal($item) ! null) {
+        inv_delslot(inv, $i);
+        inv_add(deathkeep, ~banana_left_metal($item), 1);
+    }
+    $i = calc($i + 1);
+}
+$item = inv_getobj(worn, ^wearpos_lhand);
+if (~banana_left_metal($item) ! null) {
+    inv_delslot(worn, ^wearpos_lhand);
+    inv_add(deathkeep, ~banana_left_metal($item), 1);
+}
+
+[proc,banana_left_split_slot]()(int)
+def_int $i = 0;
+while ($i < inv_size(inv)) {
+    if (~banana_left_metal(inv_getobj(inv, $i)) ! null) {
+        return($i);
+    }
+    $i = calc($i + 1);
+}
+return(-1);
 
 [proc,lucky_draw]()(namedobj, int)
 def_int $random = 0;
@@ -2473,7 +2564,7 @@ if (inv_total(worn, bunnyears) = 0 & inv_total(inv, bunnyears) = 0 & inv_total(b
 if ($random < 1) {
     obj_add(npc_coord, crystalshard_dagger, 1, 600);
 } else if ($random < 2) {
-    obj_add(npc_coord, mm_helper, 1, 600);
+        obj_add(npc_coord, mm_helper, 1, 600);
 } else if ($random < 3) {
     obj_add(npc_coord, obj_4001, 1, 600);
 } else if ($random < 6) {
@@ -2528,7 +2619,7 @@ if ($random < 1) {
     } else if ($random < 24) {
         obj_add(npc_coord, boardgames_runelink_bloodrune, 1, 600);
     }
-} else if ($random < 10) {
+} else if ($random < 7) {
     $random = random(3);
 
     if ($random < 1) {
@@ -2538,16 +2629,98 @@ if ($random < 1) {
     } else if ($random < 3) {
         obj_add(npc_coord, gauntlets_of_goldsmithing, 1, 600);
     }
+} else if ($random < 8) {
+    obj_add(npc_coord, iron_sickle, 1, 600);
+} else if ($random < 10) {
+    $random = random(11);
+
+    if ($random < 1) {
+        obj_add(npc_coord, castlewars_no0, 1, 600);
+    } else if ($random < 2) {
+        obj_add(npc_coord, castlewars_no1, 1, 600);
+    } else if ($random < 3) {
+        obj_add(npc_coord, castlewars_no2, 1, 600);
+    } else if ($random < 4) {
+        obj_add(npc_coord, castlewars_no3, 1, 600);
+    } else if ($random < 5) {
+        obj_add(npc_coord, castlewars_no4, 1, 600);
+    } else if ($random < 6) {
+        obj_add(npc_coord, castlewars_no5, 1, 600);
+    } else if ($random < 7) {
+        obj_add(npc_coord, castlewars_no6, 1, 600);
+    } else if ($random < 8) {
+        obj_add(npc_coord, castlewars_no7, 1, 600);
+    } else if ($random < 9) {
+        obj_add(npc_coord, castlewars_no8, 1, 600);
+    } else if ($random < 10) {
+        obj_add(npc_coord, castlewars_no9, 1, 600);
+    } else if ($random < 11) {
+    obj_add(npc_coord, castlewars_catapult, 1, 600);
+    } 
 } else if ($random < 11) {
-    obj_add(npc_coord, banana_left, 1, 600);
-} else if ($random < 12) {
-    obj_add(npc_coord, readbook_dummy, 1, 600);
-} else if ($random < 13) {
-    obj_add(npc_coord, viking_dummy_lid, 1, 600);
+    $random = random(2);
+
+    if ($random < 1) {
+        obj_add(npc_coord, eadgar_fade_to_black_inv, 1, 600);
+    } else if ($random < 2) {
+        obj_add(npc_coord, fade_to_black_inv, 1, 600);
+    } 
 } else if ($random < 14) {
-    obj_add(npc_coord, eadgar_fade_to_black_inv, 1, 600);
+    $random = random(25);
+
+    if ($random < 1) {
+        obj_add(npc_coord, reinitialisation_01, 1, 600);
+    } else if ($random < 2) {
+        obj_add(npc_coord, reinitialisation_02, 1, 600);
+    } else if ($random < 3) {
+        obj_add(npc_coord, reinitialisation_03, 1, 600);
+    } else if ($random < 4) {
+        obj_add(npc_coord, reinitialisation_04, 1, 600);
+    } else if ($random < 5) {
+        obj_add(npc_coord, reinitialisation_05, 1, 600);
+    } else if ($random < 6) {
+        obj_add(npc_coord, reinitialisation_06, 1, 600);
+    } else if ($random < 7) {
+        obj_add(npc_coord, reinitialisation_07, 1, 600);
+    } else if ($random < 8) {
+        obj_add(npc_coord, reinitialisation_08, 1, 600);
+    } else if ($random < 9) {
+        obj_add(npc_coord, reinitialisation_09, 1, 600);
+    } else if ($random < 10) {
+        obj_add(npc_coord, reinitialisation_10, 1, 600);
+    } else if ($random < 11) {
+        obj_add(npc_coord, reinitialisation_11, 1, 600);
+    } else if ($random < 12) {
+        obj_add(npc_coord, reinitialisation_12, 1, 600);
+    } else if ($random < 13) {
+        obj_add(npc_coord, reinitialisation_13, 1, 600);
+    } else if ($random < 14) {
+        obj_add(npc_coord, reinitialisation_14, 1, 600);
+    } else if ($random < 15) {
+        obj_add(npc_coord, reinitialisation_15, 1, 600);
+    } else if ($random < 16) {
+        obj_add(npc_coord, reinitialisation_16, 1, 600);
+    } else if ($random < 17) {
+        obj_add(npc_coord, reinitialisation_17, 1, 600);
+    } else if ($random < 18) {
+        obj_add(npc_coord, reinitialisation_18, 1, 600);
+    } else if ($random < 19) {
+        obj_add(npc_coord, reinitialisation_19, 1, 600);
+    } else if ($random < 20) {
+        obj_add(npc_coord, reinitialisation_20, 1, 600);
+    } else if ($random < 21) {
+        obj_add(npc_coord, reinitialisation_21, 1, 600);
+    } else if ($random < 22) {
+        obj_add(npc_coord, reinitialisation_22, 1, 600);
+    } else if ($random < 23) {
+        obj_add(npc_coord, reinitialisation_23, 1, 600);
+    } else if ($random < 24) {
+        obj_add(npc_coord, reinitialisation_24, 1, 600);
+    } else if ($random < 25) {
+        obj_add(npc_coord, reinit, 1, 600);
+    }
 } else if ($random < 15) {
-    obj_add(npc_coord, fade_to_black_inv, 1, 600);
+    obj_add(npc_coord, viking_dummy_lid, 1, 600);
 } else if ($random < 16) {
     obj_add(npc_coord, zqcorpse, 1, 600);
 } else if ($random < 17) {
@@ -2576,7 +2749,7 @@ if ($random < 1) {
     }
 } else if ($random < 22) {
     obj_add(npc_coord, 73_enfeeble, 1, 600);
-} else if ($random < 24) {
+} else if ($random < 23) {
     $random = random(4);
 
     if ($random < 1) {
@@ -2588,14 +2761,30 @@ if ($random < 1) {
     } else if ($random < 4) {
         obj_add(npc_coord, regicide_alchemy_symbol4, 1, 600);
     }
+} else if ($random < 24) {
+    obj_add(npc_coord, xmas_yoyoworn, 1, 600);
 } else if ($random < 25) {
     obj_add(npc_coord, magic_strung_lyre, 1, 600);
 } else if ($random < 26) {
     obj_add(npc_coord, viking_dummy_coin2, 1, 600);
 } else if ($random < 27) {
-    obj_add(npc_coord, mm_monkey_magic, 1, 600);
+    $random = random(3);
+
+    if ($random < 1) {
+        obj_add(npc_coord, mm_monkey_magic, 1, 600);
+    } else if ($random < 2) {
+        obj_add(npc_coord, mm_monkey_wrench, 1, 600);
+    } else if ($random < 3) {
+        obj_add(npc_coord, mm_monkey_in_backpack, 1, 600);
+    }
 } else if ($random < 28) {
-    obj_add(npc_coord, mm_monkey_wrench, 1, 600);
+    $random = random(2);
+
+    if ($random < 1) {
+        obj_add(npc_coord, banana_left, 1, 600);
+    } else if ($random < 2) {
+        obj_add(npc_coord, readbook_dummy, 1, 600);
+    }
 }
 
 

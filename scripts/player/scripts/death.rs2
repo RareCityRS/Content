@@ -70,6 +70,7 @@ def_boolean $protecting_item = false;
 if (%prayer8 = ^true) { $protecting_item = true; }
 inv_clear(deathkeep);
 def_int $cbsnelm_hats = ~cbsnelm_death_remove;
+~banana_left_death_keep;
 
 def_obj $currentitem;
 
@@ -136,6 +137,7 @@ def_boolean $protecting_item = false;
 if (%prayer8 = ^true) { $protecting_item = true; }
 inv_clear(deathkeep);
 def_int $cbsnelm_hats = ~cbsnelm_death_remove;
+~banana_left_death_keep;
 
 if($skulled = false) {
     ~move_priciest_item_on_hero_to_death;

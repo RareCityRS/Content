@@ -141,6 +141,7 @@ else if($rand = 4) {
 [opheld1,mm_monkey_in_backpack]
 def_int $rand = random(4);
 sound_synth(ooks, 0, 0);
+settimer(monkey_backpack_timer, ~random_range(5, 50));
 if(inv_total(worn, mm_amulet_of_monkey_speak) = 0) {
     ~chatnpc_specific("The monkey in your backpack...", mm_zoo_monkey, "<p,neutral><~monkeyspeak_text>");
     return;

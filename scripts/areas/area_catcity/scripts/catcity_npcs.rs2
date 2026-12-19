@@ -268,3 +268,43 @@ if (npc_range(coord) > 1) {
 p_opnpc(5);
 
 [opnpc3,catcity_adventurer] @attempt_pick_pocket(npc_type);
+
+[opnpc1,catcity_pirate]
+~chatplayer("<p,quiz>Can I ride in your rowboat?");
+~chatnpc("<p,quiz>Rowboat? Are you blowing holes in my ship, mate?");
+~chatnpc("<p,shifty>... all right, I need an extra hand. We're headed to Shilo, then the West coast. 20 red disks gets you your freedom. Where would you like to go?");
+def_int $option = ~p_choice2("Near Shilo Village", 1, "Near Tai Bwo Wannai", 2);
+if (inv_total(inv, viking_dummy_coin) < ^catcity_rowboat_price) {
+    ~chatplayer("<p,sad>Sorry, I don't have enough red disks.");
+    mes("You need <tostring(^catcity_rowboat_price)> red disks to ride in the row boat.");
+    return;
+}
+inv_del(inv, viking_dummy_coin, ^catcity_rowboat_price);
+mes("You pay <tostring(^catcity_rowboat_price)> red disks and board the row boat.");
+if ($option = 1) {
+    @catcity_rowboat_ride(^catcity_rowboat_shilo, ^catcity_rowboat_shilo_route, 13, "You arrive on the shore near Shilo Village.");
+} else {
+    @catcity_rowboat_ride(^catcity_rowboat_tbw, ^catcity_rowboat_tbw_route, 14, "You arrive on the shore near Tai Bwo Wannai.");
+}
+
+[label,catcity_rowboat_ride](coord $coord, int $route, int $delay, string $message)
+if_close;
+%journey_number = $route;
+if_openmain(ship_journey);
+~music_jingle("sailing journey");
+if_settab(null, 0);
+if_settab(null, 1);
+if_settab(null, 2);
+if_settab(null, 3);
+if_settab(null, 4);
+if_settab(null, 5);
+if_settab(null, 6);
+if_settab(null, 10);
+if_settab(null, 11);
+if_settab(null, 12);
+if_settab(null, 13);
+p_delay($delay);
+~initalltabs;
+if_close;
+p_telejump($coord);
+~mesbox($message);
